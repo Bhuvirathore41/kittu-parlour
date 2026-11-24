@@ -93,14 +93,14 @@
 
   <!-- ================= NAVBAR ================= -->
   <header class="sticky top-0 z-40 nav-glass-3d transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between">
 
-      <!-- Brand Logo (Refined 3D Glass Touch) -->
-      <a href="#" class="flex items-center gap-2.5 group flex-shrink-0">
+      <!-- Brand Logo (Refined 3D Glass Touch - Fully Mobile Responsive) -->
+      <a href="#" class="flex items-center gap-1.5 sm:gap-2.5 group flex-shrink-0">
         <!-- Pink Lotus SVG Logo with 3D Float -->
         <div
-          class="w-8.5 h-8.5 rounded-full bg-gradient-to-br from-[#fff0f4] to-[#fde2e8] dark:from-[#2a1a22] dark:to-[#3b202e] flex items-center justify-center text-[#d8426f] dark:text-[#f472b6] border border-white/90 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.15),inset_0_1px_1px_rgba(255,255,255,0.9)] group-hover:scale-110 group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_20px_rgba(216,66,111,0.35)] transition-all duration-300">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          class="w-7 h-7 sm:w-8.5 sm:h-8.5 rounded-full bg-gradient-to-br from-[#fff0f4] to-[#fde2e8] dark:from-[#2a1a22] dark:to-[#3b202e] flex items-center justify-center text-[#d8426f] dark:text-[#f472b6] border border-white/90 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.15),inset_0_1px_1px_rgba(255,255,255,0.9)] group-hover:scale-110 group-hover:-translate-y-0.5 group-hover:shadow-[0_8px_20px_rgba(216,66,111,0.35)] transition-all duration-300">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M12 3c-1.8 3-4.5 6-4.5 9a4.5 4.5 0 009 0C16.5 9 13.8 6 12 3z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c3.5 0 7-1.5 8.5-4.5-2.5 0-6-.5-8.5-3.5" />
@@ -109,75 +109,76 @@
           </svg>
         </div>
         <div>
-          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-gray-900 dark:text-white block leading-tight group-hover:text-[#d8426f] transition-colors">
+          <span class="font-serif text-base sm:text-xl font-bold tracking-tight text-gray-900 dark:text-white block leading-tight group-hover:text-[#d8426f] transition-colors">
             Kittu
           </span>
-          <span class="text-[8px] uppercase tracking-[0.2em] text-[#d8426f] font-semibold block leading-none">
+          <span class="text-[7px] sm:text-[8px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#d8426f] font-semibold block leading-none">
             BEAUTY PARLOUR
           </span>
         </div>
       </a>
 
-      <!-- Right Action Area (Cart, Fixed Toggle Mode, Appointment, Book Slot & Hamburger Menu at the End) -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <!-- Right Action Area (Cart, Fixed Toggle Mode, Appointment, Book Slot & Hamburger Menu at the End - Zero Overflow on Mobile) -->
+      <div class="flex items-center gap-1 sm:gap-2">
         <!-- 1. Add to Cart / Cart Option Button -->
         <button onclick="openCartModal()" id="navCartBtn"
-          class="nav-pill-3d relative flex items-center gap-1.5 py-1.5 px-3 rounded-full bg-white/80 dark:bg-[#22171e] backdrop-blur-md text-[#d8426f] dark:text-[#f472b6] text-xs font-semibold border border-white/90 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.1),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-none hover:border-[#f3b3c4]"
+          class="nav-pill-3d relative flex items-center gap-1 py-1.5 px-2 sm:px-3 rounded-full bg-white/80 dark:bg-[#22171e] backdrop-blur-md text-[#d8426f] dark:text-[#f472b6] text-xs font-semibold border border-white/90 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.1),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-none hover:border-[#f3b3c4]"
           title="View Selected Services Cart">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
-          <span class="hidden sm:inline">Cart</span>
+          <span class="hidden md:inline">Cart</span>
           <span id="navCartBadge"
-            class="min-w-[17px] h-4 px-1 rounded-full bg-gradient-to-r from-[#d8426f] to-[#b32753] text-white text-[9px] font-bold flex items-center justify-center shadow-xs transition-transform">
+            class="min-w-[15px] sm:min-w-[17px] h-3.5 sm:h-4 px-1 rounded-full bg-gradient-to-r from-[#d8426f] to-[#b32753] text-white text-[8px] sm:text-[9px] font-bold flex items-center justify-center shadow-xs transition-transform">
             0
           </span>
         </button>
 
-        <!-- 2. Toggle Switch Mode: Dark and Light (Fixed, Robust Track & Sliding Knob) -->
+        <!-- 2. Toggle Switch Mode: Dark and Light (Fixed, Compact on Mobile) -->
         <button onclick="toggleTheme()" id="themeToggleBtn"
-          class="relative flex items-center justify-between w-12 h-6 px-1 rounded-full bg-[#fae8ee] dark:bg-[#281a22] border border-[#f3ccd8] dark:border-transparent shadow-inner transition-colors duration-300 focus:outline-none cursor-pointer flex-shrink-0"
+          class="relative flex items-center justify-between w-10 sm:w-12 h-5 sm:h-6 px-0.5 sm:px-1 rounded-full bg-[#fae8ee] dark:bg-[#281a22] border border-[#f3ccd8] dark:border-transparent shadow-inner transition-colors duration-300 focus:outline-none cursor-pointer flex-shrink-0"
           title="Toggle Light / Dark Mode" aria-label="Toggle dark and light theme">
           <!-- Sun Icon (Light Mode) -->
-          <svg class="w-3 h-3 text-amber-500 z-10 transition-all duration-300 dark:opacity-30 dark:scale-75" fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-2.5 sm:w-3 h-2.5 sm:h-3 text-amber-500 z-10 transition-all duration-300 dark:opacity-30 dark:scale-75" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
           </svg>
           <!-- Moon Icon (Dark Mode) -->
-          <svg class="w-2.5 h-2.5 text-[#f472b6] z-10 transition-all duration-300 opacity-30 scale-75 dark:opacity-100 dark:scale-100" fill="currentColor" viewBox="0 0 24 24">
+          <svg class="w-2 sm:w-2.5 h-2 sm:h-2.5 text-[#f472b6] z-10 transition-all duration-300 opacity-30 scale-75 dark:opacity-100 dark:scale-100" fill="currentColor" viewBox="0 0 24 24">
             <path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd" />
           </svg>
           <!-- Fixed Sliding Knob -->
           <div id="themeSwitchThumb"
-            class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white dark:bg-[#d8426f] shadow-md transition-transform duration-300 pointer-events-none translate-x-0 dark:translate-x-6">
+            class="absolute top-0.5 left-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white dark:bg-[#d8426f] shadow-md transition-transform duration-300 pointer-events-none translate-x-0 dark:translate-x-5 sm:dark:translate-x-6">
           </div>
         </button>
 
-        <!-- 3. Appointment Button -->
+        <!-- 3. Appointment Button (Icon on mobile, Full text on desktop) -->
         <button onclick="openAppointmentsDashboard()"
-          class="nav-pill-3d flex items-center gap-1.5 py-1.5 px-3 sm:px-3.5 rounded-full bg-white/85 dark:bg-[#231a20] backdrop-blur-md hover:bg-[#fff0f4] text-[#d8426f] dark:text-[#f472b6] text-xs font-semibold transition-all border border-white/90 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.1),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-none hover:border-[#f3b3c4]"
+          class="nav-pill-3d flex items-center gap-1.5 py-1.5 px-2 sm:px-3.5 rounded-full bg-white/85 dark:bg-[#231a20] backdrop-blur-md hover:bg-[#fff0f4] text-[#d8426f] dark:text-[#f472b6] text-xs font-semibold transition-all border border-white/90 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.1),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-none hover:border-[#f3b3c4]"
           title="View Appointments Schedule">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <span>Appointment</span>
+          <span class="hidden md:inline">Appointment</span>
         </button>
 
-        <!-- 4. Book Slot Button -->
+        <!-- 4. Book Slot Button (Responsive text) -->
         <a href="#quickBook"
-          class="nav-pill-3d flex items-center gap-1.5 py-1.5 px-3.5 sm:px-4 rounded-full bg-gradient-to-r from-[#d8426f] via-[#c63461] to-[#b32753] hover:from-[#c4335f] hover:to-[#9f2048] text-white text-xs font-semibold shadow-[0_4px_15px_rgba(216,66,111,0.4),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_8px_25px_rgba(216,66,111,0.55),inset_0_1px_1px_rgba(255,255,255,0.6)] transition-all"
+          class="nav-pill-3d flex items-center gap-1 py-1.5 px-2.5 sm:px-4 rounded-full bg-gradient-to-r from-[#d8426f] via-[#c63461] to-[#b32753] hover:from-[#c4335f] hover:to-[#9f2048] text-white text-xs font-semibold shadow-[0_4px_15px_rgba(216,66,111,0.4),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_8px_25px_rgba(216,66,111,0.55),inset_0_1px_1px_rgba(255,255,255,0.6)] transition-all flex-shrink-0"
           title="Book Your Slot">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>Book Slot</span>
+          <span class="hidden sm:inline">Book Slot</span>
+          <span class="sm:hidden text-[11px]">Book</span>
         </a>
 
-        <!-- 5. Hamburger Drawer Trigger Button (Located on Right in Last - Clean Icon without "Menu" Text) -->
+        <!-- 5. Hamburger Drawer Trigger Button -->
         <button onclick="toggleHamburgerMenu()" id="hamburgerMenuBtn"
-          class="nav-pill-3d p-2 rounded-full bg-white/85 dark:bg-[#22171e] backdrop-blur-md text-gray-800 dark:text-gray-200 hover:text-[#d8426f] dark:hover:text-[#f472b6] border border-white/80 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.1),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-none focus:outline-none cursor-pointer flex items-center justify-center"
+          class="nav-pill-3d p-1.5 sm:p-2 rounded-full bg-white/85 dark:bg-[#22171e] backdrop-blur-md text-gray-800 dark:text-gray-200 hover:text-[#d8426f] dark:hover:text-[#f472b6] border border-white/80 dark:border-transparent shadow-[0_4px_12px_rgba(216,66,111,0.1),inset_0_1px_1px_rgba(255,255,255,0.9)] dark:shadow-none focus:outline-none cursor-pointer flex items-center justify-center flex-shrink-0"
           title="Open Navigation Menu" aria-label="Toggle navigation menu">
           <svg class="w-4 h-4 text-gray-700 dark:text-gray-200 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -187,15 +188,15 @@
     </div>
 
     <!-- Space & Marquee Scrolling Announcement Bar (Generous breathing space between navigation bar, Borderless) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-2.5 sm:pt-2.5 sm:pb-3">
-      <div class="marquee-nav-container relative overflow-hidden py-1.5 sm:py-2 px-2 flex items-center rounded-full border-0 border-none shadow-none">
+    <div class="max-w-7xl mx-auto px-2 sm:px-6 pt-1.5 pb-2 sm:pt-2.5 sm:pb-3">
+      <div class="marquee-nav-container relative overflow-hidden py-1 sm:py-2 px-1 sm:px-2 flex items-center rounded-full border-0 border-none shadow-none">
         <!-- Edge Soft Fade Gradients (Full Width Stream) -->
-        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-r from-[#fff0f4]/95 dark:from-[#140e12]/95 to-transparent z-10 border-0 border-none"></div>
-        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-14 bg-gradient-to-l from-[#fff0f4]/95 dark:from-[#140e12]/95 to-transparent z-10 border-0 border-none"></div>
+        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-6 sm:w-14 bg-gradient-to-r from-[#fff0f4]/95 dark:from-[#140e12]/95 to-transparent z-10 border-0 border-none"></div>
+        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-6 sm:w-14 bg-gradient-to-l from-[#fff0f4]/95 dark:from-[#140e12]/95 to-transparent z-10 border-0 border-none"></div>
 
         <!-- Continuous Infinite Scrolling Track (With generous spaces between items) -->
         <div class="overflow-hidden w-full py-0.5 border-0 border-none">
-          <div class="marquee-track space-x-7 sm:space-x-10 border-0 border-none">
+          <div class="marquee-track space-x-5 sm:space-x-10 border-0 border-none">
             <!-- Marquee Item Set A -->
             <span class="marquee-item font-medium border-0 border-none">
               <span class="text-[#d8426f] dark:text-[#f472b6] font-bold">✨ Special Offer:</span> Flat 20% OFF on Royal Bridal &amp; Engagement Packages!
@@ -515,18 +516,18 @@
           <div class="relative w-full max-w-md sm:max-w-lg">
 
             <!-- Floating Cursive Quote "Be Your Own Kind of Beautiful" -->
-            <div class="absolute -top-4 right-2 sm:right-6 z-20 text-right">
-              <p class="font-script text-3xl sm:text-4xl text-[#2b2226] leading-none drop-shadow-sm rotate-[-2deg]">
+            <div class="absolute -top-4 right-2 sm:right-6 z-20 text-right pointer-events-none">
+              <p class="font-script text-2xl sm:text-4xl text-[#2b2226] dark:text-[#f8eef3] leading-none drop-shadow-sm rotate-[-2deg]">
                 Be Your Own<br />
-                <span class="text-4xl sm:text-5xl text-[#d8426f]">Kind</span> of<br />
-                <span class="text-3xl sm:text-4xl">Beautiful</span>
+                <span class="text-3xl sm:text-5xl text-[#d8426f]">Kind</span> of<br />
+                <span class="text-2xl sm:text-4xl">Beautiful</span>
               </p>
               <div class="text-[#d8426f] text-sm text-right pr-2">♥</div>
             </div>
 
             <!-- Model Portrait Image Card -->
             <div
-              class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] sm:aspect-[14/11]">
+              class="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white dark:border-[#2b1e25] aspect-[4/3] sm:aspect-[14/11]">
               <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=85"
                 alt="Kittu Beauty Parlour Model"
                 class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700">
@@ -535,18 +536,18 @@
 
             <!-- Floating Mini Card: Today's Slots -->
             <div
-              class="absolute -bottom-4 -left-4 sm:left-2 z-20 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-[#fae2e8] flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-[#fdf2f4] flex items-center justify-center text-[#d8426f]">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              class="absolute -bottom-3 sm:-bottom-4 left-2 sm:left-4 max-w-[92%] z-20 bg-white/95 dark:bg-[#1c1418]/95 backdrop-blur-md p-2.5 sm:p-3.5 rounded-2xl shadow-xl border border-[#fae2e8] dark:border-[#38262f] flex items-center gap-2.5 sm:gap-3">
+              <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#fdf2f4] dark:bg-[#2b1b22] flex items-center justify-center text-[#d8426f] flex-shrink-0">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <div>
-                <div class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">Live Availability</div>
-                <div class="text-xs font-bold text-gray-900 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-indicator"></span>
-                  Booking Open for Today &amp; Tomorrow
+              <div class="min-w-0">
+                <div class="text-[9px] sm:text-[10px] uppercase font-bold text-gray-400 dark:text-gray-400 tracking-wider">Live Availability</div>
+                <div class="text-[11px] sm:text-xs font-bold text-gray-900 dark:text-white flex items-center gap-1.5 truncate">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-indicator flex-shrink-0"></span>
+                  <span class="truncate">Booking Open for Today &amp; Tomorrow</span>
                 </div>
               </div>
             </div>
@@ -559,69 +560,64 @@
   </section>
 
   <!-- ================= OUR SERVICES ================= -->
-  <section id="services" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <h2 class="text-3xl sm:text-4xl font-serif font-bold text-gray-900 dark:text-white mb-2">Our Services</h2>
-      <p class="text-gray-500 dark:text-gray-400 text-sm sm:text-base">A complete range of beauty &amp; wellness services</p>
-      <div class="w-16 h-0.5 bg-[#d8426f] mx-auto mt-3 rounded-full mb-8"></div>
+  <section id="services" class="py-12 sm:py-20 max-w-7xl mx-auto px-3 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <h2 class="text-2xl sm:text-4xl font-serif font-bold text-gray-900 dark:text-white mb-2">Our Services</h2>
+      <p class="text-gray-500 dark:text-gray-400 text-xs sm:text-base">A complete range of beauty &amp; wellness services</p>
+      <div class="w-16 h-0.5 bg-[#d8426f] mx-auto mt-2 sm:mt-3 rounded-full mb-6 sm:mb-8"></div>
     </div>
 
     <!-- 8 Services Grid (Matches reference image) -->
-    <div id="servicesGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-      <!-- Injected by JavaScript -->
-    </div>
-
-    <!-- 8 Services Grid (Matches reference image) -->
-    <div id="servicesGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+    <div id="servicesGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6">
       <!-- Injected by JavaScript -->
     </div>
   </section>
 
   <!-- ================= ABOUT US & BOOK YOUR APPOINTMENT ================= -->
   <section id="quickBook"
-    class="py-14 bg-gradient-to-b from-[#fffafb] via-[#fdf5f7] to-[#fffafb] border-y border-[#fae2e8]/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+    class="py-10 sm:py-14 bg-gradient-to-b from-[#fffafb] via-[#fdf5f7] to-[#fffafb] dark:from-[#140e12] dark:via-[#181116] dark:to-[#140e12] border-y border-[#fae2e8]/60 dark:border-[#2e1f26]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
 
         <!-- LEFT COLUMN: About Us -->
         <div id="about"
-          class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-[#fae2e8] shadow-sm flex flex-col justify-between">
+          class="lg:col-span-6 bg-white dark:bg-[#1a1318] rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#fae2e8] dark:border-[#38262f] shadow-sm flex flex-col justify-between">
           <div>
-            <div class="rounded-2xl overflow-hidden mb-6 aspect-[16/10] relative shadow-md">
+            <div class="rounded-2xl overflow-hidden mb-5 sm:mb-6 aspect-[16/10] relative shadow-md">
               <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80"
                 alt="Spa towels, pink rose and candles" class="w-full h-full object-cover">
               <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
               <span
-                class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-semibold px-3 py-1 rounded-full text-gray-800">
+                class="absolute bottom-3 left-3 bg-white/90 dark:bg-black/80 backdrop-blur-sm text-xs font-semibold px-3 py-1 rounded-full text-gray-800 dark:text-gray-200">
                 Serene &amp; Hygienic Parlour
               </span>
             </div>
 
-            <h3 class="text-2xl sm:text-3xl font-serif font-bold text-gray-900 mb-3">About Us</h3>
-            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+            <h3 class="text-xl sm:text-3xl font-serif font-bold text-gray-900 dark:text-white mb-2 sm:mb-3">About Us</h3>
+            <p class="text-gray-600 dark:text-gray-300 text-xs sm:text-sm leading-relaxed mb-5 sm:mb-6">
               Kittu Beauty Parlour is dedicated to enhancing your natural beauty with premium services, professional
               stylists and a relaxing environment. We believe every woman deserves to feel special, confident and
               beautiful.
             </p>
 
-            <ul class="space-y-3 mb-6 text-sm font-medium text-gray-700">
+            <ul class="space-y-2.5 sm:space-y-3 mb-5 sm:mb-6 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">
               <li class="flex items-center gap-2.5">
                 <span
-                  class="w-5 h-5 rounded-full bg-[#fdf2f4] text-[#d8426f] flex items-center justify-center flex-shrink-0">
+                  class="w-5 h-5 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-xs">
                   ✓
                 </span>
                 <span>Expert &amp; Trained Staff</span>
               </li>
               <li class="flex items-center gap-2.5">
                 <span
-                  class="w-5 h-5 rounded-full bg-[#fdf2f4] text-[#d8426f] flex items-center justify-center flex-shrink-0">
+                  class="w-5 h-5 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-xs">
                   ✓
                 </span>
                 <span>Premium Products &amp; Ammonia-free Brands</span>
               </li>
               <li class="flex items-center gap-2.5">
                 <span
-                  class="w-5 h-5 rounded-full bg-[#fdf2f4] text-[#d8426f] flex items-center justify-center flex-shrink-0">
+                  class="w-5 h-5 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-xs">
                   ✓
                 </span>
                 <span>Relaxing Ambience &amp; Private Bridal Suites</span>
@@ -629,21 +625,21 @@
             </ul>
           </div>
 
-          <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+          <div class="pt-4 border-t border-gray-100 dark:border-[#2e1f26] flex items-center justify-between gap-3">
             <button onclick="openVideoModal()"
-              class="py-2.5 px-6 rounded-full bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs shadow-md transition-all flex items-center gap-2">
+              class="py-2 sm:py-2.5 px-4 sm:px-6 rounded-full bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs shadow-md transition-all flex items-center gap-1.5 sm:gap-2">
               <span>Know More</span>
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
             </button>
-            <div class="text-xs text-gray-500 italic">Est. 2018 • 10,000+ Happy Clients</div>
+            <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 italic">Est. 2018 • 10,000+ Happy Clients</div>
           </div>
         </div>
 
         <!-- RIGHT COLUMN: Book Your Appointment Form (Matches Reference Screenshot) -->
         <div
-          class="lg:col-span-6 bg-[#fdf2f4] rounded-3xl p-6 sm:p-8 border border-[#fae2e8] shadow-sm relative overflow-hidden flex flex-col justify-between">
+          class="lg:col-span-6 bg-[#fdf2f4] dark:bg-[#1d1419] rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-[#fae2e8] dark:border-[#38262f] shadow-sm relative overflow-hidden flex flex-col justify-between">
 
           <!-- Delicate Line Art of Woman's Face on Right (matches screenshot) -->
           <div class="absolute right-0 bottom-0 w-44 sm:w-56 pointer-events-none opacity-20 sm:opacity-30">

@@ -534,3 +534,46 @@ html.dark .marquee-item {
 html.dark .marquee-item:hover {
   background: rgba(45, 30, 40, 0.9) !important;
 }
+
+/* ================= MOBILE RESPONSIVE ENHANCEMENTS ================= */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 640px) {
+  /* Prevent iOS automatic zoom on inputs by ensuring >= 16px computed font size */
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Compact service card padding on small screens */
+  .service-card {
+    padding: 0.75rem !important;
+    border-radius: 1rem !important;
+  }
+
+  /* Ensure modal boxes never overflow mobile screens */
+  .modal-content-box {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    margin: auto !important;
+    border-radius: 1.25rem !important;
+  }
+
+  /* Hero cursive font size for small phones */
+  .font-script {
+    font-size: 1.75rem !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Smooth touch targets */
+  button, a {
+    touch-action: manipulation;
+  }
+}

@@ -697,18 +697,18 @@ function renderServicesGrid() {
         </p>
       </div>
 
-      <!-- Card Action Buttons (Book Slot & Add to Cart) -->
-      <div class="flex items-center gap-2 mt-auto">
+      <!-- Card Action Buttons (Book Slot & Add to Cart) - Fully Mobile Responsive -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2 mt-auto pt-2">
         <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-[#fdf2f4] dark:bg-[#251a20] hover:bg-[#d8426f] text-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36] font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 group-hover:shadow-md">
+                class="flex-1 py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl bg-[#fdf2f4] dark:bg-[#251a20] hover:bg-[#d8426f] text-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36] font-semibold text-[11px] sm:text-xs transition-all shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 group-hover:shadow-md">
           <span>Book Slot</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
 
         <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
-                class="py-2.5 px-3 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1"
+                class="py-1.5 sm:py-2.5 px-2 sm:px-3 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-[11px] sm:text-xs transition-all shadow-xs flex items-center justify-center gap-1"
                 title="${inCart ? 'Remove from Cart' : 'Add to Cart'}">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
           <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
@@ -742,9 +742,9 @@ function renderTimeSlotChips(containerId, activeTime, onSelectCallbackName) {
     return `
       <button type="button"
               onclick="${onSelectCallbackName}('${slot.time}')"
-              class="time-slot-btn py-2 px-3 rounded-xl text-xs font-medium text-center flex flex-col items-center justify-center ${isSelected ? 'selected' : ''}">
-        <span class="font-semibold">${slot.time}</span>
-        <span class="text-[10px] opacity-75">${slot.period}</span>
+              class="time-slot-btn py-1.5 sm:py-2 px-1 sm:px-3 rounded-xl text-[11px] sm:text-xs font-medium text-center flex flex-col items-center justify-center transition-all ${isSelected ? 'selected' : ''}">
+        <span class="font-semibold leading-tight">${slot.time}</span>
+        <span class="text-[9px] sm:text-[10px] opacity-75 leading-tight">${slot.period}</span>
       </button>
     `;
   }).join("");
@@ -1278,9 +1278,9 @@ function openAppointmentsDashboard() {
             </div>
           </div>
 
-          <div class="flex items-center justify-between mt-3 text-xs text-gray-500">
-            <div>Total: <span class="font-bold text-gray-900 text-sm">₹${b.price.toLocaleString('en-IN')}</span></div>
-            <div class="flex items-center gap-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between mt-3 gap-2 text-xs text-gray-500">
+            <div>Total: <span class="font-bold text-gray-900 dark:text-white text-sm">₹${b.price.toLocaleString('en-IN')}</span></div>
+            <div class="flex flex-wrap items-center gap-2">
               <button onclick="sendAppointmentToOwnerWhatsApp('${b.id}')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline flex items-center gap-1">
                 <span>📲 Send to WhatsApp</span>
               </button>
@@ -1429,15 +1429,15 @@ function renderTestimonialSlide() {
   if (!container) return;
 
   // On wide screens we show all 3 side-by-side matching screenshot!
-  // On mobile or when arrows are pressed, we highlight the current index
+  // On mobile or when arrows are pressed, we display the active slide
   container.innerHTML = TESTIMONIALS.map((t, idx) => `
-    <div class="bg-[#fdf2f4] rounded-2xl p-5 border border-[#fae2e8] flex items-center gap-4 transition-all hover:bg-white hover:shadow-md ${idx === currentTestimonialIndex ? 'ring-2 ring-[#d8426f]/30' : ''}">
-      <img src="${t.avatar}" alt="${t.name}" class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm flex-shrink-0" />
-      <div class="flex-1">
-        <p class="text-xs text-gray-700 italic leading-snug mb-2">"${t.text}"</p>
+    <div class="bg-[#fdf2f4] dark:bg-[#1f151a] rounded-2xl p-4 sm:p-5 border border-[#fae2e8] dark:border-[#38262f] items-center gap-3.5 sm:gap-4 transition-all hover:bg-white dark:hover:bg-[#25181e] hover:shadow-md ${idx === currentTestimonialIndex ? 'flex ring-2 ring-[#d8426f]/40' : 'hidden md:flex'}">
+      <img src="${t.avatar}" alt="${t.name}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-white dark:border-[#38262f] shadow-sm flex-shrink-0" />
+      <div class="flex-1 min-w-0">
+        <p class="text-xs text-gray-700 dark:text-gray-300 italic leading-snug mb-2">"${t.text}"</p>
         <div class="flex items-center justify-between">
-          <span class="font-serif font-bold text-gray-900 text-sm">— ${t.name}</span>
-          <span class="text-amber-400 text-xs tracking-wider">★★★★★</span>
+          <span class="font-serif font-bold text-gray-900 dark:text-white text-xs sm:text-sm truncate">— ${t.name}</span>
+          <span class="text-amber-400 text-xs tracking-wider flex-shrink-0">★★★★★</span>
         </div>
       </div>
     </div>
