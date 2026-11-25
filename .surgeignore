@@ -1,0 +1,7 @@
+.git
+*.exe
+*.zip
+*.log
+__pycache__
+venv
+.system_generated

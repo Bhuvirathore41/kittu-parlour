@@ -552,10 +552,10 @@ html, body {
     font-size: 16px !important;
   }
 
-  /* Compact service card padding on small screens */
+  /* Spacious service card padding on small screens for 1-card-per-line view */
   .service-card {
-    padding: 0.75rem !important;
-    border-radius: 1rem !important;
+    padding: 1rem !important;
+    border-radius: 1.25rem !important;
   }
 
   /* Ensure modal boxes never overflow mobile screens */

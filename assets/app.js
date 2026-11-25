@@ -657,32 +657,32 @@ function renderServicesGrid() {
       `;
     }
 
-    // Default Grid Card Layout
+    // Default Grid Card Layout (1 card per line on mobile with full spaces)
     return `
     <div id="service-card-${service.id}"
-         class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-2xl overflow-hidden p-3.5 sm:p-4 text-left flex flex-col justify-between cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300"
+         class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-2xl overflow-hidden p-4 sm:p-4 text-left flex flex-col justify-between cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300 w-full"
          onclick="openServiceDetailsModal('${service.id}')">
       
       <!-- Service Photo Container with Overlay Badges -->
-      <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-3.5 bg-[#fdf2f4]">
+      <div class="relative w-full aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden mb-3.5 bg-[#fdf2f4]">
         <img src="${service.image}" alt="${service.title}"
              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
              loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
         
         <!-- Category Badge Top-Left -->
-        <span class="absolute top-2.5 left-2.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2.5 py-0.5 rounded-full border border-white/20">
+        <span class="absolute top-2.5 left-2.5 bg-black/60 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full border border-white/20">
           ${service.category}
         </span>
 
         <!-- Duration Badge Bottom-Left -->
-        <span class="absolute bottom-2.5 left-2.5 text-white text-[11px] font-medium flex items-center gap-1 drop-shadow-sm">
+        <span class="absolute bottom-2.5 left-2.5 text-white text-xs font-medium flex items-center gap-1 drop-shadow-sm">
           <svg class="w-3.5 h-3.5 text-[#fbcfe8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           ${service.duration}
         </span>
 
         <!-- Price Badge Bottom-Right -->
-        <span class="absolute bottom-2.5 right-2.5 bg-[#d8426f] text-white text-xs font-bold px-2.5 py-1 rounded-lg shadow-md">
+        <span class="absolute bottom-2.5 right-2.5 bg-[#d8426f] text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-lg shadow-md">
           ₹${service.price.toLocaleString('en-IN')}
         </span>
       </div>
@@ -697,18 +697,18 @@ function renderServicesGrid() {
         </p>
       </div>
 
-      <!-- Card Action Buttons (Book Slot & Add to Cart) - Fully Mobile Responsive -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2 mt-auto pt-2">
+      <!-- Card Action Buttons (Book Slot & Add to Cart) - Spacious Side-by-Side on full mobile card -->
+      <div class="flex items-center gap-2 mt-auto pt-2.5">
         <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
-                class="flex-1 py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-xl bg-[#fdf2f4] dark:bg-[#251a20] hover:bg-[#d8426f] text-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36] font-semibold text-[11px] sm:text-xs transition-all shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 group-hover:shadow-md">
+                class="flex-1 py-2.5 px-3 rounded-xl bg-[#fdf2f4] dark:bg-[#251a20] hover:bg-[#d8426f] text-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36] font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 group-hover:shadow-md">
           <span>Book Slot</span>
-          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
 
         <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
-                class="py-1.5 sm:py-2.5 px-2 sm:px-3 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-[11px] sm:text-xs transition-all shadow-xs flex items-center justify-center gap-1"
+                class="py-2.5 px-3.5 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
                 title="${inCart ? 'Remove from Cart' : 'Add to Cart'}">
-          <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
           <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
