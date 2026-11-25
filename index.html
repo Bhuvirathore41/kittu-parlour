@@ -48,7 +48,7 @@
     })();
   </script>
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="assets/style.css?v=2.5">
+  <link rel="stylesheet" href="assets/style.css?v=2.6">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 </head>
@@ -1250,6 +1250,54 @@
     </div>
   </div>
 
+  <!-- ================= SERVICE IMAGE ZOOM POPUP MODAL ================= -->
+  <div id="serviceImageModal"
+    class="modal-overlay hidden-modal fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+    <div
+      class="modal-content-box bg-[#161214] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-white/20 relative flex flex-col my-auto max-h-[92vh]">
+
+      <!-- Close Button -->
+      <button onclick="closeModal('serviceImageModal')"
+        class="absolute top-3 right-3 z-30 text-white/90 hover:text-white p-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-sm transition-all focus:outline-none cursor-pointer"
+        aria-label="Close photo preview">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Full-Length Enlarged Service Image -->
+      <div class="relative w-full aspect-[4/3] sm:aspect-[16/11] bg-black overflow-hidden flex items-center justify-center flex-shrink-0 select-none">
+        <img id="servicePopupImage" src="" alt="Service Preview"
+          class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Info Footer with Full Specs Shortcut -->
+      <div class="p-4 sm:p-5 flex items-center justify-between gap-3 bg-[#1d161a] border-t border-white/10">
+        <div class="min-w-0 flex-1">
+          <span id="servicePopupCategory" class="text-[10px] uppercase font-bold tracking-wider text-pink-300 block mb-0.5"></span>
+          <h4 id="servicePopupTitle" class="text-base sm:text-lg font-serif font-bold text-white leading-tight truncate"></h4>
+          <span id="servicePopupPrice" class="text-xs sm:text-sm font-bold text-[#fbcfe8]"></span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button id="servicePopupDetailsBtn"
+            class="py-2 px-3 rounded-xl border border-white/20 hover:border-pink-300 text-white text-xs font-semibold transition-all cursor-pointer">
+            View Specs
+          </button>
+          <button id="servicePopupBookBtn"
+            class="py-2 px-3.5 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white text-xs font-semibold shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
+            <span>Book Slot</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <!-- ================= WATCH VIDEO TOUR MODAL ================= -->
   <div id="videoTourModal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
@@ -1452,7 +1500,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-auto"></div>
 
   <!-- Scripts -->
-  <script src="assets/app.js?v=2.5"></script>
+  <script src="assets/app.js?v=2.6"></script>
 </body>
 
 </html>

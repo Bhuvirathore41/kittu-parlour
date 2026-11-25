@@ -623,15 +623,28 @@ function renderServicesGrid() {
       <div id="service-card-${service.id}"
            class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-2xl overflow-hidden p-4 sm:p-5 text-left flex flex-col sm:flex-row items-center gap-4 sm:gap-6 cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300"
            onclick="openServiceDetailsModal('${service.id}')">
-        <div class="relative w-full sm:w-44 h-36 rounded-xl overflow-hidden bg-[#fdf2f4] flex-shrink-0">
+        <div class="relative w-full sm:w-48 h-44 rounded-xl overflow-hidden bg-[#fdf2f4] flex-shrink-0">
           <img src="${service.image}" alt="${service.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none"></div>
           <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">${service.category}</span>
+          
+          <!-- Zoom Photo Button on Right Side -->
+          <button type="button"
+                  onclick="event.stopPropagation(); openServiceImagePopup('${service.id}')"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 hover:bg-[#d8426f] text-white backdrop-blur-md flex items-center justify-center border border-white/30 shadow-md transition-all active:scale-90 z-20 cursor-pointer"
+                  title="Zoom Photo" aria-label="Zoom Photo">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+            </svg>
+          </button>
+
           <span class="absolute bottom-2 right-2 bg-[#d8426f] text-white text-xs font-bold px-2 py-0.5 rounded-md">₹${service.price.toLocaleString('en-IN')}</span>
         </div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-1">
             <span class="text-xs text-[#d8426f] dark:text-[#f472b6] font-semibold">${service.category}</span>
             <span class="text-xs text-gray-400">• ${service.duration}</span>
+            <span class="text-[10px] text-gray-400 ml-auto flex items-center gap-1 font-medium"><span>Tap for full specs</span><svg class="w-3 h-3 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
           </div>
           <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg mb-1 group-hover:text-[#d8426f] transition-colors">${service.title}</h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2 leading-relaxed">${service.description}</p>
@@ -657,48 +670,74 @@ function renderServicesGrid() {
       `;
     }
 
-    // Default Grid Card Layout (1 card per line on mobile with full spaces)
+    // Default Grid Card Layout (Full Length Card with Zoom Option on Right Side)
     return `
     <div id="service-card-${service.id}"
-         class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-2xl overflow-hidden p-4 sm:p-4 text-left flex flex-col justify-between cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300 w-full"
+         class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-3xl overflow-hidden p-4 sm:p-5 text-left flex flex-col justify-between cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300 w-full"
          onclick="openServiceDetailsModal('${service.id}')">
       
-      <!-- Service Photo Container with Overlay Badges -->
-      <div class="relative w-full aspect-[16/10] sm:aspect-[4/3] rounded-xl overflow-hidden mb-3.5 bg-[#fdf2f4]">
+      <!-- Full-Length Service Photo Container with Zoom Option on Right Side -->
+      <div class="relative w-full h-72 sm:h-64 rounded-2xl overflow-hidden mb-4 bg-[#fdf2f4] flex-shrink-0 group/img">
         <img src="${service.image}" alt="${service.title}"
              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
              loading="lazy">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
         
         <!-- Category Badge Top-Left -->
-        <span class="absolute top-2.5 left-2.5 bg-black/60 backdrop-blur-md text-white text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full border border-white/20">
+        <span class="absolute top-3 left-3 bg-black/65 backdrop-blur-md text-white text-[11px] font-semibold px-2.5 py-1 rounded-full border border-white/20 z-10 pointer-events-none">
           ${service.category}
         </span>
 
+        <!-- Zoom Photo Button on Right Side -->
+        <button type="button"
+                onclick="event.stopPropagation(); openServiceImagePopup('${service.id}')"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/70 hover:bg-[#d8426f] text-white backdrop-blur-md flex items-center justify-center border border-white/30 shadow-md transition-all active:scale-90 group/zoom z-20 cursor-pointer"
+                title="Zoom Photo (Popup)" aria-label="Zoom Photo">
+          <svg class="w-4 h-4 group-hover/zoom:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+          </svg>
+        </button>
+
         <!-- Duration Badge Bottom-Left -->
-        <span class="absolute bottom-2.5 left-2.5 text-white text-xs font-medium flex items-center gap-1 drop-shadow-sm">
+        <span class="absolute bottom-3 left-3 text-white text-xs font-medium flex items-center gap-1 drop-shadow-sm z-10 pointer-events-none">
           <svg class="w-3.5 h-3.5 text-[#fbcfe8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           ${service.duration}
         </span>
 
         <!-- Price Badge Bottom-Right -->
-        <span class="absolute bottom-2.5 right-2.5 bg-[#d8426f] text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-lg shadow-md">
+        <span class="absolute bottom-3 right-3 bg-[#d8426f] text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-lg shadow-md z-10 pointer-events-none">
           ₹${service.price.toLocaleString('en-IN')}
         </span>
       </div>
 
-      <!-- Service Title & Description -->
-      <div class="flex-1 px-1">
-        <h3 class="font-serif font-bold text-gray-900 dark:text-white text-base sm:text-lg mb-1 group-hover:text-[#d8426f] transition-colors leading-snug">
-          ${service.title}
-        </h3>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2 leading-relaxed">
-          ${service.description}
-        </p>
+      <!-- Center of Card: Tap to show full specification with price -->
+      <div class="flex-1 px-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-[11px] mb-1.5">
+            <span class="text-[#d8426f] dark:text-[#f472b6] font-semibold uppercase tracking-wider">${service.category}</span>
+            <span class="text-[10px] text-gray-400 dark:text-gray-400 flex items-center gap-1 font-medium">
+              <span>Tap for full specs</span>
+              <svg class="w-3 h-3 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+
+          <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg sm:text-xl mb-1.5 group-hover:text-[#d8426f] transition-colors leading-snug">
+            ${service.title}
+          </h3>
+
+          <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2 leading-relaxed">
+            ${service.description}
+          </p>
+
+          <!-- Specifications badges -->
+          <div class="flex flex-wrap gap-1.5 mb-3.5">
+            ${service.includes.slice(0, 3).map(inc => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#251a20] text-[#d8426f] dark:text-[#f472b6] font-medium border border-[#fae2e8] dark:border-[#38262f]">${inc}</span>`).join('')}
+          </div>
+        </div>
       </div>
 
       <!-- Card Action Buttons (Book Slot & Add to Cart) - Spacious Side-by-Side on full mobile card -->
-      <div class="flex items-center gap-2 mt-auto pt-2.5">
+      <div class="flex items-center gap-2 mt-auto pt-2.5 border-t border-gray-100 dark:border-[#38262f]">
         <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
                 class="flex-1 py-2.5 px-3 rounded-xl bg-[#fdf2f4] dark:bg-[#251a20] hover:bg-[#d8426f] text-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36] font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 group-hover:shadow-md">
           <span>Book Slot</span>
@@ -768,6 +807,43 @@ function selectModalTimeSlot(time) {
     const found = ALL_TIME_SLOTS.find(s => s.time === time);
     slotDisplay.textContent = found ? found.display : time;
   }
+}
+
+// Open Service Image in Zoom Popup Modal
+function openServiceImagePopup(serviceId) {
+  const service = SERVICES_DATA.find(s => s.id === serviceId);
+  if (!service) return;
+
+  const imgEl = document.getElementById("servicePopupImage");
+  const titleEl = document.getElementById("servicePopupTitle");
+  const catEl = document.getElementById("servicePopupCategory");
+  const priceEl = document.getElementById("servicePopupPrice");
+  const detailsBtn = document.getElementById("servicePopupDetailsBtn");
+  const bookBtn = document.getElementById("servicePopupBookBtn");
+
+  if (imgEl) {
+    imgEl.src = service.image;
+    imgEl.alt = service.title;
+  }
+  if (titleEl) titleEl.textContent = service.title;
+  if (catEl) catEl.textContent = service.category;
+  if (priceEl) priceEl.textContent = `₹${service.price.toLocaleString('en-IN')} • ${service.duration}`;
+
+  if (detailsBtn) {
+    detailsBtn.onclick = () => {
+      closeModal("serviceImageModal");
+      openServiceDetailsModal(service.id);
+    };
+  }
+
+  if (bookBtn) {
+    bookBtn.onclick = () => {
+      closeModal("serviceImageModal");
+      initiateBookingWithService(service.id);
+    };
+  }
+
+  openModal("serviceImageModal");
 }
 
 // Handle Service Details Modal

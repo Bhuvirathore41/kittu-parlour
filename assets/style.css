@@ -609,6 +609,7 @@ body {
 }
 
 @media (max-width: 767px) {
+
   /* Enforce 1 card per line with full spaces on mobile & compact screens */
   #servicesGrid {
     grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
@@ -670,6 +671,7 @@ body {
   letter-spacing: 0.01em;
   font-size: 0.78rem !important;
 }
+
 /* Strict WhatsApp Button Icon Size Protection */
 #quickBookingSendWhatsAppBtn svg,
 #modalBookingSendWhatsAppBtn svg,
