@@ -599,3 +599,17 @@ html, body {
   letter-spacing: 0.01em;
   font-size: 0.78rem !important;
 }
+
+/* Strict WhatsApp Button Icon Size Protection */
+#quickBookingSendWhatsAppBtn svg,
+#modalBookingSendWhatsAppBtn svg,
+button[type="submit"] svg.whatsapp-btn-icon {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}

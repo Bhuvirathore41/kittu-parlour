@@ -48,7 +48,7 @@
     })();
   </script>
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="assets/style.css?v=2.2">
+  <link rel="stylesheet" href="assets/style.css?v=2.3">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 </head>
@@ -637,110 +637,70 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: Book Your Appointment Form (Professional Salon Form) -->
+        <!-- RIGHT COLUMN: Book Your Appointment Form (Clean, Modern & High-End Salon Design) -->
         <div
-          class="lg:col-span-6 bg-white dark:bg-[#181116] rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-gray-100 dark:border-[#38262f] shadow-lg relative overflow-hidden flex flex-col justify-between">
-
-          <!-- Delicate Line Art of Woman's Face on Right (matches screenshot) -->
-          <div class="absolute right-0 bottom-0 w-44 sm:w-56 pointer-events-none opacity-20 sm:opacity-30">
-            <svg class="w-full h-full text-[#d8426f]" viewBox="0 0 200 250" fill="none" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                d="M70,20 C100,20 130,40 140,80 C145,100 130,140 110,170 C90,200 60,220 50,240 M110,90 C120,95 125,105 120,115 M100,130 C108,133 112,137 105,142 M75,170 C90,175 105,170 115,160 M120,50 C140,60 170,100 160,150 C155,180 130,220 120,240" />
-            </svg>
-          </div>
+          class="lg:col-span-6 bg-white dark:bg-[#1a1217] rounded-3xl p-5 sm:p-8 border border-pink-100 dark:border-[#38262f] shadow-xl relative flex flex-col justify-between">
 
           <div class="relative z-10">
             <!-- Header with Stylish Small Typography -->
-            <div class="flex items-center gap-3 mb-2.5">
-              <div class="w-9 h-9 rounded-xl bg-white dark:bg-[#281a22] text-[#d8426f] dark:text-[#f472b6] flex items-center justify-center shadow-xs border border-[#fae2e8] dark:border-[#38262f]">
-                <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-pink-50 dark:bg-[#281a22] text-[#d8426f] dark:text-[#f472b6] flex items-center justify-center shadow-xs border border-pink-100 dark:border-[#38262f] flex-shrink-0">
+                <svg class="w-5 h-5 text-[#d8426f] dark:text-[#f472b6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
               </div>
               <div>
-                <h3 class="text-lg sm:text-xl font-serif font-bold text-gray-900 dark:text-white leading-tight">Book Your Appointment</h3>
-                <p class="text-[11px] text-[#d8426f] dark:text-[#f472b6] font-medium tracking-wide">✨ Reserve your slot in 30 seconds</p>
+                <h3 class="text-xl font-serif font-bold text-gray-900 dark:text-white leading-tight">Book Your Appointment</h3>
+                <p class="text-xs text-[#d8426f] dark:text-[#f472b6] font-medium tracking-wide">✨ Reserve your slot in 30 seconds</p>
               </div>
             </div>
 
-            <!-- Quick Booking Form (Small & Stylish Typography) -->
-            <form id="quickBookingForm" novalidate class="space-y-3 mt-2">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Quick Booking Form (Clean, Clear & Professional) -->
+            <form id="quickBookingForm" novalidate class="space-y-3.5 mt-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Name Field -->
                 <div>
-                  <label class="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-gray-600 dark:text-gray-300 mb-1">Your Name</label>
-                  <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                      </svg>
-                    </span>
-                    <input type="text" id="quickName" placeholder="Enter your full name" required
-                      class="w-full pl-8.5 pr-3 py-2 rounded-xl bg-white dark:bg-[#251a20] border border-[#fae2e8] dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 placeholder:italic placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:border-transparent transition-all">
-                  </div>
+                  <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1.5">Your Name</label>
+                  <input type="text" id="quickName" placeholder="Enter your full name" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#251a20] border border-gray-200 dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] focus:border-transparent transition-all shadow-2xs">
                 </div>
 
                 <!-- Phone Field -->
                 <div>
-                  <label class="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-gray-600 dark:text-gray-300 mb-1">Phone Number</label>
-                  <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
-                        <path
-                          d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 4V3z">
-                        </path>
-                      </svg>
-                    </span>
-                    <input type="tel" id="quickPhone" placeholder="Mobile / WhatsApp number" required
-                      class="w-full pl-8.5 pr-3 py-2 rounded-xl bg-white dark:bg-[#251a20] border border-[#fae2e8] dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 placeholder:italic placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:border-transparent transition-all">
-                  </div>
+                  <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1.5">Phone Number</label>
+                  <input type="tel" id="quickPhone" placeholder="Mobile / WhatsApp number" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#251a20] border border-gray-200 dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] focus:border-transparent transition-all shadow-2xs">
                 </div>
               </div>
 
               <!-- Service & Date Grid -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <!-- Select Service -->
                 <div>
-                  <label class="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-gray-600 dark:text-gray-300 mb-1">Select Service</label>
-                  <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                      </svg>
-                    </span>
-                    <select id="quickService" required
-                      class="w-full pl-8.5 pr-8 py-2 rounded-xl bg-white dark:bg-[#251a20] border border-[#fae2e8] dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:border-transparent transition-all appearance-none cursor-pointer">
-                      <!-- Injected by JavaScript -->
-                    </select>
-                    <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
-                      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </span>
-                  </div>
+                  <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1.5">Select Service</label>
+                  <select id="quickService" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#251a20] border border-gray-200 dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] focus:border-transparent transition-all cursor-pointer shadow-2xs">
+                    <!-- Injected by JavaScript -->
+                  </select>
                 </div>
 
                 <!-- Preferred Date -->
                 <div>
-                  <label class="block text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-gray-600 dark:text-gray-300 mb-1">Preferred Date</label>
-                  <div class="relative">
-                    <input type="date" id="quickDate" required
-                      class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#251a20] border border-[#fae2e8] dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:border-transparent transition-all cursor-pointer">
-                  </div>
+                  <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1.5">Preferred Date</label>
+                  <input type="date" id="quickDate" required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#251a20] border border-gray-200 dark:border-[#38262f] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] focus:border-transparent transition-all cursor-pointer shadow-2xs">
                 </div>
               </div>
 
-              <!-- Time Slot Selector (Shows Available Appointment Booking Times) -->
+              <!-- Time Slot Selector -->
               <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold text-gray-600 dark:text-gray-300">Preferred Time Slot</label>
-                  <span class="text-[11px] font-bold text-[#d8426f] dark:text-[#f472b6]" id="quickSelectedSlotDisplay">10:30 AM - 11:30 AM</span>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-semibold text-gray-700 dark:text-gray-200">Preferred Time Slot</label>
+                  <span class="text-xs font-bold text-[#d8426f] dark:text-[#f472b6]" id="quickSelectedSlotDisplay">10:30 AM - 11:30 AM</span>
                 </div>
                 <!-- Time Slot Chips -->
-                <div id="quickTimeSlots" class="grid grid-cols-3 sm:grid-cols-3 gap-1.5 sm:gap-2">
+                <div id="quickTimeSlots" class="grid grid-cols-3 gap-2">
                   <!-- Injected by JavaScript -->
                 </div>
               </div>
@@ -749,12 +709,12 @@
               <div class="pt-2 space-y-2">
                 <button type="submit" id="quickBookingSendWhatsAppBtn"
                   class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group cursor-pointer">
-                  <svg class="w-4.5 h-4.5 fill-current flex-shrink-0" viewBox="0 0 24 24">
+                  <svg class="whatsapp-btn-icon flex-shrink-0" style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;" viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
                   </svg>
                   <span>Confirm &amp; Send Appointment to WhatsApp</span>
-                  <svg class="w-4 h-4 ml-0.5 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none"
+                  <svg class="w-4 h-4 ml-0.5 group-hover:translate-x-1 transition-transform flex-shrink-0" style="width: 16px; height: 16px;" fill="none"
                     stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -762,7 +722,7 @@
                 </button>
 
                 <!-- WhatsApp Booking Number: Clean Normal Text Without Box -->
-                <div class="text-center pt-1.5 pb-0.5 text-xs text-gray-600 dark:text-gray-400">
+                <div class="text-center pt-2 pb-0.5 text-xs text-gray-600 dark:text-gray-400">
                   <span>WhatsApp Booking Number: </span>
                   <a href="https://wa.me/918305006343" target="_blank" rel="noopener noreferrer"
                     class="font-bold text-[#128C7E] dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 hover:underline inline-flex items-center gap-1">
@@ -1205,19 +1165,19 @@
 
         <div class="pt-2 space-y-2">
           <!-- Submit Button: Clean Green Box Button -->
-          <button type="submit"
+          <button type="submit" id="modalBookingSendWhatsAppBtn"
             class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group cursor-pointer">
-            <svg class="w-4.5 h-4.5 fill-current flex-shrink-0" viewBox="0 0 24 24">
+            <svg class="whatsapp-btn-icon flex-shrink-0" style="width: 20px; height: 20px; min-width: 20px; min-height: 20px;" viewBox="0 0 24 24" fill="currentColor">
               <path
                 d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
             </svg>
             <span>Confirm &amp; Send to WhatsApp</span>
-            <svg class="w-4 h-4 ml-0.5 group-hover:translate-x-1 transition-transform flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 ml-0.5 group-hover:translate-x-1 transition-transform flex-shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
             </svg>
           </button>
           <!-- WhatsApp Booking Number: Clean Normal Text Without Box -->
-          <div class="text-center pt-1.5 pb-0.5 text-xs text-gray-600 dark:text-gray-400">
+          <div class="text-center pt-2 pb-0.5 text-xs text-gray-600 dark:text-gray-400">
             <span>WhatsApp Booking Number: </span>
             <a href="https://wa.me/918305006343" target="_blank" rel="noopener noreferrer"
               class="font-bold text-[#128C7E] dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 hover:underline inline-flex items-center gap-1">
@@ -1498,7 +1458,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-auto"></div>
 
   <!-- Scripts -->
-  <script src="assets/app.js?v=2.2"></script>
+  <script src="assets/app.js?v=2.3"></script>
 </body>
 
 </html>
