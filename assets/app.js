@@ -913,6 +913,8 @@ function updateServiceModalCartBtn(serviceId) {
 
 // Initiate Booking flow directly
 function initiateBookingWithService(serviceId = "") {
+  populateServicesDropdown();
+
   const modalSelect = document.getElementById("modalService");
   if (modalSelect) {
     if (serviceId) {

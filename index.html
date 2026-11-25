@@ -48,7 +48,7 @@
     })();
   </script>
   <!-- Custom CSS -->
-  <link rel="stylesheet" href="assets/style.css?v=2.7">
+  <link rel="stylesheet" href="assets/style.css?v=2.8">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 </head>
@@ -160,17 +160,17 @@
           <span class="hidden md:inline">Appointment</span>
         </button>
 
-        <!-- 4. Book Slot Button (Responsive text) -->
-        <a href="#quickBook"
-          class="nav-pill-3d flex items-center gap-1 py-1.5 px-2.5 sm:px-4 rounded-full bg-gradient-to-r from-[#d8426f] via-[#c63461] to-[#b32753] hover:from-[#c4335f] hover:to-[#9f2048] text-white text-xs font-semibold shadow-[0_4px_15px_rgba(216,66,111,0.4),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_8px_25px_rgba(216,66,111,0.55),inset_0_1px_1px_rgba(255,255,255,0.6)] transition-all flex-shrink-0"
-          title="Book Your Slot">
+        <!-- 4. Book Slot Button (Responsive text, Opens Appointment Form) -->
+        <button type="button" onclick="initiateBookingWithService()" id="navBookBtn"
+          class="nav-pill-3d flex items-center gap-1 py-1.5 px-2.5 sm:px-4 rounded-full bg-gradient-to-r from-[#d8426f] via-[#c63461] to-[#b32753] hover:from-[#c4335f] hover:to-[#9f2048] text-white text-xs font-semibold shadow-[0_4px_15px_rgba(216,66,111,0.4),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:shadow-[0_8px_25px_rgba(216,66,111,0.55),inset_0_1px_1px_rgba(255,255,255,0.6)] transition-all flex-shrink-0 cursor-pointer active:scale-95"
+          title="Book Appointment">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
               d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span class="hidden sm:inline">Book Slot</span>
           <span class="sm:hidden text-[11px]">Book</span>
-        </a>
+        </button>
 
         <!-- 5. Hamburger Drawer Trigger Button -->
         <button onclick="toggleHamburgerMenu()" id="hamburgerMenuBtn"
@@ -396,11 +396,11 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           <span>Appointment</span>
         </button>
-        <a href="#quickBook" onclick="closeHamburgerMenu()"
-          class="nav-pill-3d flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#d8426f] to-[#b32753] text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5">
+        <button type="button" onclick="closeHamburgerMenu(); initiateBookingWithService()"
+          class="nav-pill-3d flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-[#d8426f] to-[#b32753] text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span>Book Slot</span>
-        </a>
+        </button>
       </div>
       <div class="mt-3 text-center text-[10px] text-gray-400 dark:text-gray-500 font-medium">
         Kittu Beauty Parlour • Char Sahar Ka Naka, Gwalior
@@ -1077,11 +1077,12 @@
   <div id="fullBookingModal"
     class="modal-overlay hidden-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
     <div
-      class="modal-content-box bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-[#fae2e8] max-h-[90vh] flex flex-col">
+      class="modal-content-box bg-white dark:bg-[#1a1216] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-[#fae2e8] dark:border-[#38262f] max-h-[90vh] flex flex-col">
 
       <div class="bg-gradient-to-r from-[#d8426f] to-[#b32753] text-white p-6 relative flex-shrink-0">
         <button onclick="closeModal('fullBookingModal')"
-          class="absolute top-4 right-4 text-white/80 hover:text-white p-1 rounded-full hover:bg-white/10">
+          class="absolute top-4 right-4 text-white/80 hover:text-white p-1 rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+          aria-label="Close booking modal">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -1095,22 +1096,22 @@
         <!-- Client Name & Phone -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Your Name</label>
+            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Your Name</label>
             <input type="text" id="modalName" placeholder="Enter your full name" required
-              class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d8426f]">
+              class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#38262f] bg-gray-50 dark:bg-[#251a20] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] transition-all">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Phone Number</label>
+            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Phone Number</label>
             <input type="tel" id="modalPhone" placeholder="Mobile / WhatsApp number" required
-              class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d8426f]">
+              class="w-full px-3 py-2.5 rounded-xl border border-gray-300 dark:border-[#38262f] bg-gray-50 dark:bg-[#251a20] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] transition-all">
           </div>
         </div>
 
         <!-- Service Select -->
         <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Select Service</label>
+          <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Select Service</label>
           <select id="modalService" required
-            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d8426f]">
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#38262f] bg-gray-50 dark:bg-[#251a20] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] transition-all cursor-pointer">
             <!-- Injected by JavaScript -->
           </select>
         </div>
@@ -1118,16 +1119,16 @@
         <div class="grid grid-cols-2 gap-3">
           <!-- Date -->
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Appointment Date</label>
+            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Appointment Date</label>
             <input type="date" id="modalDate" required
-              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d8426f]">
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-[#38262f] bg-gray-50 dark:bg-[#251a20] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] transition-all cursor-pointer">
           </div>
 
           <!-- Stylist -->
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Preferred Stylist</label>
+            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Preferred Stylist</label>
             <select id="modalStylist"
-              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d8426f]">
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 dark:border-[#38262f] bg-gray-50 dark:bg-[#251a20] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] transition-all cursor-pointer">
               <option value="Any Available Master Stylist">Any Available Stylist</option>
               <option value="Priya Sharma (Senior Hair Stylist)">Priya Sharma (Hair Specialist)</option>
               <option value="Ananya Roy (Skin & Hydra Specialist)">Ananya Roy (Skin Specialist)</option>
@@ -1140,8 +1141,8 @@
         <!-- Appointment Booking Time Slots -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-semibold text-gray-700">Select Booking Time Slot</label>
-            <span class="text-xs font-bold text-[#d8426f]" id="modalSelectedSlotDisplay">11:30 AM - 12:30 PM</span>
+            <label class="text-xs font-semibold text-gray-700 dark:text-gray-200">Select Booking Time Slot</label>
+            <span class="text-xs font-bold text-[#d8426f] dark:text-[#f472b6]" id="modalSelectedSlotDisplay">11:30 AM - 12:30 PM</span>
           </div>
           <div id="modalTimeSlots" class="grid grid-cols-3 gap-2">
             <!-- Injected by JavaScript -->
@@ -1150,10 +1151,10 @@
 
         <!-- Special Notes -->
         <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Special Requests or Notes (Optional)</label>
+          <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1">Special Requests or Notes (Optional)</label>
           <textarea id="modalNotes" rows="2"
             placeholder="e.g., Sensitive skin, wedding occasion date, haircut length preference..."
-            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-xs text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#d8426f]"></textarea>
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 dark:border-[#38262f] bg-gray-50 dark:bg-[#251a20] text-xs text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#d8426f] focus:bg-white dark:focus:bg-[#281c24] transition-all"></textarea>
         </div>
 
         <div class="pt-2 space-y-2">
@@ -1496,7 +1497,7 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-auto"></div>
 
   <!-- Scripts -->
-  <script src="assets/app.js?v=2.7"></script>
+  <script src="assets/app.js?v=2.8"></script>
 </body>
 
 </html>
