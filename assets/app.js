@@ -349,14 +349,16 @@ function applyTheme(theme, showFeedback = false) {
     document.body.classList.remove("dark");
   }
 
-  const thumb = document.getElementById("themeSwitchThumb");
-  if (thumb) {
+  // Update single-tap theme button icons
+  const sunIcon = document.getElementById("themeSunIcon");
+  const moonIcon = document.getElementById("themeMoonIcon");
+  if (sunIcon && moonIcon) {
     if (isDark) {
-      thumb.classList.remove("translate-x-0");
-      thumb.classList.add("translate-x-6");
+      sunIcon.classList.remove("hidden");
+      moonIcon.classList.add("hidden");
     } else {
-      thumb.classList.remove("translate-x-6");
-      thumb.classList.add("translate-x-0");
+      sunIcon.classList.add("hidden");
+      moonIcon.classList.remove("hidden");
     }
   }
 
