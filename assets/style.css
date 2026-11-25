@@ -542,26 +542,27 @@ html, body {
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (max-width: 640px) {
-  /* Enforce 1 card per line with full spaces on mobile */
+@media (max-width: 767px) {
+  /* Enforce 1 card per line with full spaces on mobile & compact screens */
   #servicesGrid {
     grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
     gap: 1.25rem !important;
   }
 
-  /* Prevent iOS automatic zoom on inputs by ensuring >= 16px computed font size */
+  /* Small professional field font size */
   input[type="text"],
   input[type="tel"],
   input[type="date"],
   select,
   textarea {
-    font-size: 16px !important;
+    font-size: 13px !important;
   }
 
   /* Spacious service card padding on small screens for 1-card-per-line view */
   .service-card {
-    padding: 1rem !important;
+    padding: 1.15rem !important;
     border-radius: 1.25rem !important;
+    width: 100% !important;
   }
 
   /* Ensure modal boxes never overflow mobile screens */
@@ -587,13 +588,14 @@ html, body {
 /* Stylish refined small typography for Appointment Booking Forms */
 #quickBookingForm label, #modalBookingForm label {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: 0.05em;
-  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  font-size: 0.72rem;
   font-weight: 600;
 }
 
 #quickBookingForm input, #quickBookingForm select,
 #modalBookingForm input, #modalBookingForm select, #modalBookingForm textarea {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
+  font-size: 0.78rem !important;
 }
