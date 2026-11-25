@@ -765,7 +765,7 @@ function populateServicesDropdown() {
   const modalSelect = document.getElementById("modalService");
 
   const optionsHtml = `
-    <option value="" disabled selected>Select a Service</option>
+    <option value="" disabled selected>Select a service *</option>
     ${SERVICES_DATA.map(s => `<option value="${s.id}">${s.title} — ₹${s.price.toLocaleString('en-IN')} (${s.duration})</option>`).join("")}
   `;
 
@@ -783,9 +783,8 @@ function renderTimeSlotChips(containerId, activeTime, onSelectCallbackName) {
     return `
       <button type="button"
               onclick="${onSelectCallbackName}('${slot.time}')"
-              class="time-slot-btn py-2 px-1 sm:px-2 rounded-xl text-xs font-medium text-center flex flex-col items-center justify-center transition-all ${isSelected ? 'selected' : ''}">
-        <span class="font-semibold leading-tight">${slot.time}</span>
-        <span class="text-[9px] sm:text-[10px] opacity-75 leading-tight">${slot.period}</span>
+              class="time-slot-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-center flex items-center justify-center transition-all cursor-pointer ${isSelected ? 'selected' : ''}">
+        <span>${slot.time}</span>
       </button>
     `;
   }).join("");
@@ -1015,24 +1014,34 @@ function handleModalBookingSubmit(e) {
 
   const nameInput = document.getElementById("modalName");
   const phoneInput = document.getElementById("modalPhone");
+  const locationInput = document.getElementById("modalLocation");
   const serviceId = document.getElementById("modalService").value;
   const date = document.getElementById("modalDate").value;
-  const stylist = document.getElementById("modalStylist").value;
-  const notes = document.getElementById("modalNotes").value.trim();
+  const stylistInput = document.getElementById("modalStylist");
+  const stylist = stylistInput ? stylistInput.value : "Any Available Master Stylist";
+  const notesInput = document.getElementById("modalNotes");
+  const notes = notesInput ? notesInput.value.trim() : "";
   const timeSlot = appState.selectedModalTimeSlot;
 
   const name = nameInput ? nameInput.value.trim() : "Client";
   const phone = phoneInput ? phoneInput.value.trim() : "";
+  const location = locationInput ? locationInput.value.trim() : "";
 
   if (!name) {
-    showToast("Please enter your name.", "warning");
+    showToast("Please enter your full name.", "warning");
     if (nameInput) nameInput.focus();
     return;
   }
 
   if (!phone) {
-    showToast("Please enter your phone number.", "warning");
+    showToast("Please enter your mobile / WhatsApp number.", "warning");
     if (phoneInput) phoneInput.focus();
+    return;
+  }
+
+  if (!location) {
+    showToast("Please enter your location / area in Gwalior.", "warning");
+    if (locationInput) locationInput.focus();
     return;
   }
 
@@ -1052,11 +1061,12 @@ function handleModalBookingSubmit(e) {
   executeBooking({
     userName: name,
     userPhone: phone,
+    location: location,
     serviceId: serviceId,
     date: date,
     timeSlot: timeSlot,
     stylist: stylist || "Any Available Master Stylist",
-    specialNotes: notes
+    specialNotes: location ? `Location: ${location}` : notes
   });
 }
 
@@ -1086,6 +1096,7 @@ function generateOwnerWhatsAppUrl(appointment) {
     `📋 *Booking ID:* #${appointment.id}`,
     `👤 *Client Name:* ${appointment.userName}`,
     `📞 *Client Phone:* ${appointment.userPhone}`,
+    `📍 *Client Location:* ${appointment.location || appointment.specialNotes || "Gwalior"}`,
     `📧 *Client Email:* ${appointment.userEmail || "N/A"}`,
     ``,
     `💅 *Service:* ${appointment.serviceTitle}`,
@@ -1097,8 +1108,6 @@ function generateOwnerWhatsAppUrl(appointment) {
     `⏰ *Booking Time Slot:* ${appointment.timeDisplay}`,
     `👩‍💼 *Assigned Stylist:* ${appointment.stylist}`,
     `📍 *Branch:* ${appointment.branch}`,
-    ``,
-    `📝 *Client Notes:* ${appointment.specialNotes || "None"}`,
     `----------------------------------------`,
     `✨ *Status:* Confirmed Slot (Website Booking)`
   ].join("\n");
@@ -1161,6 +1170,7 @@ function executeBooking(bookingData) {
     userName: bookingData.userName,
     userPhone: bookingData.userPhone,
     userEmail: bookingData.userEmail,
+    location: bookingData.location || "",
     serviceId: bookingData.serviceId,
     serviceTitle: service.title,
     category: service.category,
