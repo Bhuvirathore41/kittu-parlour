@@ -583,3 +583,17 @@ html, body {
     touch-action: manipulation;
   }
 }
+
+/* Stylish refined small typography for Appointment Booking Forms */
+#quickBookingForm label, #modalBookingForm label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+#quickBookingForm input, #quickBookingForm select,
+#modalBookingForm input, #modalBookingForm select, #modalBookingForm textarea {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.015em;
+}
