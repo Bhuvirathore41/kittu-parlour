@@ -675,7 +675,9 @@ body {
 /* Strict WhatsApp Button Icon Size Protection */
 #quickBookingSendWhatsAppBtn svg,
 #modalBookingSendWhatsAppBtn svg,
-button[type="submit"] svg.whatsapp-btn-icon {
+button[type="submit"] svg.whatsapp-btn-icon,
+svg.whatsapp-btn-icon,
+.whatsapp-btn-icon {
   width: 20px !important;
   height: 20px !important;
   min-width: 20px !important;

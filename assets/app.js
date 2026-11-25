@@ -963,24 +963,32 @@ function handleQuickBookingSubmit(e) {
 
   const nameInput = document.getElementById("quickName");
   const phoneInput = document.getElementById("quickPhone");
+  const locationInput = document.getElementById("quickLocation");
   const serviceSelect = document.getElementById("quickService");
   const dateInput = document.getElementById("quickDate");
 
   const name = nameInput ? nameInput.value.trim() : "";
   const phone = phoneInput ? phoneInput.value.trim() : "";
+  const location = locationInput ? locationInput.value.trim() : "";
   const serviceId = serviceSelect ? serviceSelect.value : "";
   const date = dateInput ? dateInput.value : "";
   const timeSlot = appState.selectedTimeSlot;
 
   if (!name) {
-    showToast("Please enter your name.", "warning");
+    showToast("Please enter your full name.", "warning");
     if (nameInput) nameInput.focus();
     return;
   }
 
   if (!phone) {
-    showToast("Please enter your mobile/WhatsApp phone number.", "warning");
+    showToast("Please enter your mobile / WhatsApp number.", "warning");
     if (phoneInput) phoneInput.focus();
+    return;
+  }
+
+  if (!location) {
+    showToast("Please enter your location / area in Gwalior.", "warning");
+    if (locationInput) locationInput.focus();
     return;
   }
 
@@ -1000,11 +1008,12 @@ function handleQuickBookingSubmit(e) {
   executeBooking({
     userName: name,
     userPhone: phone,
+    location: location,
     serviceId: serviceId,
     date: date,
     timeSlot: timeSlot,
     stylist: "Any Available Master Stylist",
-    specialNotes: "Quick booking via website"
+    specialNotes: location ? `Location: ${location}` : "Quick booking via website"
   });
 }
 
