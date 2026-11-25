@@ -611,7 +611,7 @@ function renderServicesGrid() {
   if (isList) {
     container.className = "space-y-4 max-w-4xl mx-auto";
   } else {
-    container.className = "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6";
+    container.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 max-w-lg sm:max-w-none mx-auto";
   }
 
   container.innerHTML = SERVICES_DATA.map(service => {

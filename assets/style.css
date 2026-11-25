@@ -543,6 +543,12 @@ html, body {
 }
 
 @media (max-width: 640px) {
+  /* Enforce 1 card per line with full spaces on mobile */
+  #servicesGrid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+  }
+
   /* Prevent iOS automatic zoom on inputs by ensuring >= 16px computed font size */
   input[type="text"],
   input[type="tel"],
