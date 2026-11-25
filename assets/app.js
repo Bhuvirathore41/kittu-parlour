@@ -1388,6 +1388,93 @@ function switchTourVideo(videoId, tabId) {
   }
 }
 
+// ================= GALLERY PHOTO POPUP CONTROLLER =================
+const GALLERY_ITEMS = [
+  {
+    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=85",
+    title: "Hair Styling Station",
+    category: "Salon Ambience",
+    description: "Premier styling chairs and modern hair therapy stations in a clean, sanitized parlour environment."
+  },
+  {
+    image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=85",
+    title: "Bridal Glam Lounge",
+    category: "Bridal & Makeover",
+    description: "Dedicated private VIP bridal suite for engagement and wedding makeover sessions."
+  },
+  {
+    image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85",
+    title: "Hydra Facial Suite",
+    category: "Skincare Sanctuary",
+    description: "Relaxing skincare and organic facial treatments with gentle, calming ambience."
+  },
+  {
+    image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=85",
+    title: "Luxury Nail Bar",
+    category: "Nail Art & Spa",
+    description: "Modern nail care, nail extensions, and luxury spa therapies with 100% hygienic tools."
+  }
+];
+
+let currentGalleryIndex = 0;
+
+function openGalleryPhotoModal(index) {
+  currentGalleryIndex = index;
+  updateGalleryModalContent();
+  openModal("galleryPhotoModal");
+}
+
+function updateGalleryModalContent() {
+  const item = GALLERY_ITEMS[currentGalleryIndex];
+  if (!item) return;
+
+  const imgEl = document.getElementById("galleryModalImage");
+  const titleEl = document.getElementById("galleryModalTitle");
+  const catEl = document.getElementById("galleryModalCategory");
+  const descEl = document.getElementById("galleryModalDesc");
+  const counterEl = document.getElementById("galleryModalCounter");
+
+  if (imgEl) {
+    imgEl.style.opacity = "0.4";
+    imgEl.src = item.image;
+    imgEl.alt = item.title;
+    imgEl.onload = () => { imgEl.style.opacity = "1"; };
+  }
+  if (titleEl) titleEl.textContent = item.title;
+  if (catEl) catEl.textContent = item.category;
+  if (descEl) descEl.textContent = item.description;
+  if (counterEl) counterEl.textContent = `${currentGalleryIndex + 1} / ${GALLERY_ITEMS.length}`;
+}
+
+function navigateGallery(direction) {
+  currentGalleryIndex = (currentGalleryIndex + direction + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+  updateGalleryModalContent();
+}
+
+// Touch swipe support for gallery modal
+document.addEventListener("DOMContentLoaded", () => {
+  let touchStartX = 0;
+  let touchEndX = 0;
+  const touchArea = document.getElementById("galleryModalTouchArea");
+  if (touchArea) {
+    touchArea.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    touchArea.addEventListener("touchend", (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) {
+          navigateGallery(1); // Swipe left -> next
+        } else {
+          navigateGallery(-1); // Swipe right -> prev
+        }
+      }
+    }, { passive: true });
+  }
+});
+
 // Testimonials Carousel Logic
 let currentTestimonialIndex = 0;
 const TESTIMONIALS = [

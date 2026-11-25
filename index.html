@@ -828,43 +828,78 @@
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <!-- Gallery 1 -->
-        <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm">
+        <div onclick="openGalleryPhotoModal(0)"
+          class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm cursor-pointer active:scale-95 transition-all"
+          title="Click to view photo">
           <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=600&q=80"
             alt="Salon styling chairs"
             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 sm:p-4">
             <span class="text-white text-xs font-semibold">Hair Styling Station</span>
           </div>
+          <!-- Mobile Tap Clue Badge -->
+          <div class="absolute bottom-2 right-2 sm:hidden bg-black/55 backdrop-blur-xs text-white p-1.5 rounded-lg flex items-center justify-center pointer-events-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+          </div>
         </div>
+
         <!-- Gallery 2 -->
-        <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm">
+        <div onclick="openGalleryPhotoModal(1)"
+          class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm cursor-pointer active:scale-95 transition-all"
+          title="Click to view photo">
           <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80"
             alt="Bridal makeup"
             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 sm:p-4">
             <span class="text-white text-xs font-semibold">Bridal Glam Lounge</span>
           </div>
+          <!-- Mobile Tap Clue Badge -->
+          <div class="absolute bottom-2 right-2 sm:hidden bg-black/55 backdrop-blur-xs text-white p-1.5 rounded-lg flex items-center justify-center pointer-events-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+          </div>
         </div>
+
         <!-- Gallery 3 -->
-        <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm">
+        <div onclick="openGalleryPhotoModal(2)"
+          class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm cursor-pointer active:scale-95 transition-all"
+          title="Click to view photo">
           <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80"
             alt="Facial treatment"
             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 sm:p-4">
             <span class="text-white text-xs font-semibold">Hydra Facial Suite</span>
           </div>
+          <!-- Mobile Tap Clue Badge -->
+          <div class="absolute bottom-2 right-2 sm:hidden bg-black/55 backdrop-blur-xs text-white p-1.5 rounded-lg flex items-center justify-center pointer-events-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+          </div>
         </div>
+
         <!-- Gallery 4 -->
-        <div class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm">
+        <div onclick="openGalleryPhotoModal(3)"
+          class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm cursor-pointer active:scale-95 transition-all"
+          title="Click to view photo">
           <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80"
             alt="Manicure nail art"
             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3 sm:p-4">
             <span class="text-white text-xs font-semibold">Luxury Nail Bar</span>
+          </div>
+          <!-- Mobile Tap Clue Badge -->
+          <div class="absolute bottom-2 right-2 sm:hidden bg-black/55 backdrop-blur-xs text-white p-1.5 rounded-lg flex items-center justify-center pointer-events-none">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
           </div>
         </div>
       </div>
@@ -1322,6 +1357,73 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ================= GALLERY PHOTO POPUP MODAL (Mobile & Desktop Lightbox) ================= -->
+  <div id="galleryPhotoModal"
+    class="modal-overlay hidden-modal fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
+    <div
+      class="modal-content-box bg-[#161214] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-white/20 relative flex flex-col my-auto max-h-[92vh]">
+      
+      <!-- Close Button -->
+      <button onclick="closeModal('galleryPhotoModal')"
+        class="absolute top-3 right-3 z-30 text-white/90 hover:text-white p-2 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-sm transition-all focus:outline-none cursor-pointer"
+        aria-label="Close photo preview">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Enlarged Image Container with Touch Support -->
+      <div id="galleryModalTouchArea" class="relative w-full aspect-[4/3] bg-black overflow-hidden flex items-center justify-center flex-shrink-0 select-none">
+        <img id="galleryModalImage" src="" alt="Gallery Preview"
+          class="w-full h-full object-cover transition-opacity duration-300">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Caption & Controls -->
+      <div class="p-4 sm:p-5 bg-[#1a1418] text-white flex flex-col gap-2.5 flex-1 justify-between">
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <span id="galleryModalCategory" class="text-[10px] sm:text-xs uppercase tracking-wider text-[#f472b6] font-bold block">Kittu Beauty Parlour</span>
+            <span id="galleryModalCounter" class="text-xs text-gray-400 font-mono bg-white/10 px-2.5 py-0.5 rounded-full">1 / 4</span>
+          </div>
+          <h3 id="galleryModalTitle" class="text-lg sm:text-xl font-serif font-bold text-white leading-tight"></h3>
+          <p id="galleryModalDesc" class="text-xs text-gray-300 leading-relaxed"></p>
+        </div>
+
+        <!-- Navigation Buttons & Action -->
+        <div class="flex items-center justify-between pt-2 border-t border-white/10 gap-2">
+          <div class="flex items-center gap-1.5">
+            <button onclick="navigateGallery(-1)"
+              class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+              title="Previous Photo">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span class="hidden sm:inline">Prev</span>
+            </button>
+            <button onclick="navigateGallery(1)"
+              class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+              title="Next Photo">
+              <span class="hidden sm:inline">Next</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+
+          <button onclick="closeModal('galleryPhotoModal'); initiateBookingWithService()"
+            class="py-2 px-4 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white text-xs font-semibold shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
+            <span>Book Appointment</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
 
