@@ -856,6 +856,28 @@ function initiateBookingWithService(serviceId = "") {
   openModal("fullBookingModal");
 }
 
+// Direct WhatsApp Booking Link Handler (Reliable on Mobile & Desktop)
+function openWhatsAppBookingDirect(e) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  const phone = "918305006343";
+  const message = encodeURIComponent("Hi Kittu Beauty Parlour, I want to book an appointment.");
+  const appUrl = `whatsapp://send?phone=${phone}&text=${message}`;
+  const webUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${message}`;
+
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.href = appUrl;
+    setTimeout(() => {
+      window.open(webUrl, "_blank");
+    }, 800);
+  } else {
+    window.open(webUrl, "_blank");
+  }
+}
+
 // Quick Booking Form Submission (Homepage Card)
 function handleQuickBookingSubmit(e) {
   e.preventDefault();
