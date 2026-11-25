@@ -778,8 +778,19 @@ function renderTimeSlotChips(containerId, activeTime, onSelectCallbackName) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
+  const isModal = (containerId === "modalTimeSlots");
+
   container.innerHTML = ALL_TIME_SLOTS.map(slot => {
     const isSelected = slot.time === activeTime;
+    if (isModal) {
+      return `
+        <button type="button"
+                onclick="${onSelectCallbackName}('${slot.time}')"
+                class="time-slot-btn py-1 px-1 rounded-lg text-[10px] font-semibold text-center flex items-center justify-center transition-all ${isSelected ? 'selected' : ''}">
+          <span>${slot.time}</span>
+        </button>
+      `;
+    }
     return `
       <button type="button"
               onclick="${onSelectCallbackName}('${slot.time}')"
