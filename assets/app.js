@@ -783,7 +783,7 @@ function renderTimeSlotChips(containerId, activeTime, onSelectCallbackName) {
     return `
       <button type="button"
               onclick="${onSelectCallbackName}('${slot.time}')"
-              class="time-slot-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-medium text-center flex items-center justify-center transition-all cursor-pointer ${isSelected ? 'selected' : ''}">
+              class="time-slot-btn py-2 px-1.5 rounded-xl text-xs font-medium text-center flex items-center justify-center transition-all cursor-pointer ${isSelected ? 'selected' : ''}">
         <span>${slot.time}</span>
       </button>
     `;
