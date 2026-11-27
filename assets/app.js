@@ -202,7 +202,7 @@ const DEFAULT_APPOINTMENTS = [
 class AppState {
   constructor() {
     this.initStorage();
-    this.selectedTimeSlot = "10:30 AM";
+    this.selectedTimeSlot = "11:30 AM";
     this.selectedModalTimeSlot = "11:30 AM";
   }
 
@@ -646,7 +646,7 @@ function renderServicesGrid() {
           <div class="flex items-center gap-2 mb-1">
             <span class="text-xs text-[#d8426f] dark:text-[#f472b6] font-semibold">${service.category}</span>
             <span class="text-xs text-gray-400">• ${service.duration}</span>
-            <button type="button" onclick="event.stopPropagation(); openPopupWindow('${service.id}')" class="text-[10px] text-[#d8426f] dark:text-[#f472b6] ml-auto flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer"><span>Hover / Tap for Window</span><svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" onclick="event.stopPropagation(); openPopupWindow('${service.id}')" class="text-[10px] text-[#d8426f] dark:text-[#f472b6] ml-auto flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer"><span>Hover for Popover</span><svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
           </div>
           <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg mb-1 group-hover:text-[#d8426f] transition-colors">${service.title}</h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2 leading-relaxed">${service.description}</p>
@@ -669,21 +669,19 @@ function renderServicesGrid() {
           </button>
         </div>
 
-        <!-- Small Popup Window for List View (Opens on Hover or Tap) -->
-        <div id="service-popup-list-${service.id}"
-             class="service-popup-window rounded-2xl overflow-hidden flex flex-col justify-between"
+        <!-- Popover Card for List View (Opens on Hover or Tap) -->
+        <div id="service-popover-list-${service.id}"
+             class="service-popover-card rounded-2xl overflow-hidden flex flex-col justify-between"
              onclick="event.stopPropagation()">
-          <div class="bg-gradient-to-r from-[#b52654] via-[#c22d5c] to-[#d8426f] text-white px-3.5 py-2 flex items-center justify-between flex-shrink-0 shadow-sm select-none">
+          <div class="px-3.5 py-2 flex items-center justify-between flex-shrink-0 border-b border-pink-100 dark:border-[#38262f] bg-gradient-to-r from-[#fff5f8] to-white dark:from-[#25181e] dark:to-[#1a1216]">
             <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
-              <span class="font-serif font-bold text-xs tracking-wide ml-1.5">Kittu Beauty Parlour</span>
+              <span class="w-2 h-2 rounded-full bg-[#d8426f] animate-pulse"></span>
+              <span class="font-sans font-bold text-[11px] uppercase tracking-wider text-[#d8426f]">Quick Specifications</span>
             </div>
             <button type="button"
                     onclick="event.stopPropagation(); closePopupWindow('${service.id}')"
-                    class="text-white/80 hover:text-white p-0.5 rounded-full hover:bg-white/20 transition-all cursor-pointer"
-                    title="Close window">
+                    class="text-gray-400 hover:text-[#d8426f] p-0.5 rounded-full hover:bg-pink-50 dark:hover:bg-pink-950/40 transition-all cursor-pointer"
+                    title="Close popover">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
@@ -771,7 +769,7 @@ function renderServicesGrid() {
             <button type="button"
                     onclick="event.stopPropagation(); openPopupWindow('${service.id}')"
                     class="text-[10px] text-[#d8426f] dark:text-[#f472b6] flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer">
-              <span>Hover / Tap for Window</span>
+              <span>Hover for Popover</span>
               <svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
@@ -809,26 +807,21 @@ function renderServicesGrid() {
         </button>
       </div>
 
-      <!-- Small Popup Window (Opens on Hover or Tap) -->
-      <div id="service-popup-${service.id}"
-           class="service-popup-window rounded-3xl overflow-hidden flex flex-col justify-between"
+      <!-- Popover Card (Opens on Hover or Tap) -->
+      <div id="service-popover-${service.id}"
+           class="service-popover-card rounded-3xl overflow-hidden flex flex-col justify-between"
            onclick="event.stopPropagation()">
         
-        <!-- Window Title Bar with Window Controls -->
-        <div class="bg-gradient-to-r from-[#b52654] via-[#c22d5c] to-[#d8426f] text-white px-4 py-2.5 flex items-center justify-between flex-shrink-0 shadow-sm select-none">
-          <div class="flex items-center gap-2">
-            <!-- Window Control Dots -->
-            <div class="flex items-center gap-1.5 mr-1">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56] inline-block shadow-xs"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] inline-block shadow-xs"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f] inline-block shadow-xs"></span>
-            </div>
-            <span class="font-serif font-bold text-xs tracking-wide text-white">Kittu Beauty Parlour</span>
+        <!-- Popover Header -->
+        <div class="px-4 py-2.5 flex items-center justify-between flex-shrink-0 border-b border-pink-100 dark:border-[#38262f] bg-gradient-to-r from-[#fff5f8] to-white dark:from-[#25181e] dark:to-[#1a1216]">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#d8426f] animate-pulse"></span>
+            <span class="font-sans font-bold text-[11px] uppercase tracking-wider text-[#d8426f]">Quick Specifications</span>
           </div>
           <button type="button"
                   onclick="event.stopPropagation(); closePopupWindow('${service.id}')"
-                  class="text-white/80 hover:text-white p-1 rounded-full hover:bg-white/20 transition-all cursor-pointer active:scale-90"
-                  title="Close popup window" aria-label="Close popup window">
+                  class="text-gray-400 hover:text-[#d8426f] p-1 rounded-full hover:bg-pink-50 dark:hover:bg-pink-950/40 transition-all cursor-pointer active:scale-90"
+                  title="Close popover" aria-label="Close popover">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -945,26 +938,33 @@ function selectModalTimeSlot(time) {
   }
 }
 
-// Open/Toggle Small Popup Window on Service Card
+// Open/Toggle Popover Card on Service Card
 function openPopupWindow(serviceId) {
   const card = document.getElementById(`service-card-${serviceId}`);
   if (card) {
-    document.querySelectorAll(".service-card.window-open").forEach(c => {
-      if (c !== card) c.classList.remove("window-open");
+    document.querySelectorAll(".service-card.window-open, .service-card.popover-open").forEach(c => {
+      if (c !== card) {
+        c.classList.remove("window-open");
+        c.classList.remove("popover-open");
+      }
     });
+    card.classList.toggle("popover-open");
     card.classList.toggle("window-open");
   }
 }
 
-// Close Small Popup Window on Service Card
+// Close Popover Card on Service Card
 function closePopupWindow(serviceId) {
   const card = document.getElementById(`service-card-${serviceId}`);
   if (card) {
     card.classList.remove("window-open");
+    card.classList.remove("popover-open");
   }
 }
 
 // Aliases for compatibility
+const togglePopoverCard = openPopupWindow;
+const closePopoverCard = closePopupWindow;
 const openMiniSpecPopup = openPopupWindow;
 const closeMiniSpecPopup = closePopupWindow;
 
