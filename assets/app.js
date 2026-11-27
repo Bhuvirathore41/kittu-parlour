@@ -646,7 +646,7 @@ function renderServicesGrid() {
           <div class="flex items-center gap-2 mb-1">
             <span class="text-xs text-[#d8426f] dark:text-[#f472b6] font-semibold">${service.category}</span>
             <span class="text-xs text-gray-400">• ${service.duration}</span>
-            <button type="button" onclick="event.stopPropagation(); openMiniSpecPopup('${service.id}')" class="text-[10px] text-[#d8426f] dark:text-[#f472b6] ml-auto flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer"><span>Hover / Tap for Specs</span><svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" onclick="event.stopPropagation(); openPopupWindow('${service.id}')" class="text-[10px] text-[#d8426f] dark:text-[#f472b6] ml-auto flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer"><span>Hover / Tap for Window</span><svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
           </div>
           <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg mb-1 group-hover:text-[#d8426f] transition-colors">${service.title}</h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2 leading-relaxed">${service.description}</p>
@@ -669,71 +669,61 @@ function renderServicesGrid() {
           </button>
         </div>
 
-        <!-- Mini Popup with Full Specifications (Opens on Hover or Tap) -->
-        <div class="mini-spec-popup absolute inset-2 sm:inset-3 z-30 bg-white/98 dark:bg-[#1a1216]/98 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-2 border-[#fcd5df] dark:border-[#4d2d3c] flex flex-col justify-between opacity-0 translate-y-3 scale-[0.98] pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-300 ease-out"
+        <!-- Small Popup Window for List View (Opens on Hover or Tap) -->
+        <div id="service-popup-list-${service.id}"
+             class="service-popup-window rounded-2xl overflow-hidden flex flex-col justify-between"
              onclick="event.stopPropagation()">
-          <div>
+          <div class="bg-gradient-to-r from-[#b52654] via-[#c22d5c] to-[#d8426f] text-white px-3.5 py-2 flex items-center justify-between flex-shrink-0 shadow-sm select-none">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+              <span class="font-serif font-bold text-xs tracking-wide ml-1.5">Kittu Beauty Parlour</span>
+            </div>
+            <button type="button"
+                    onclick="event.stopPropagation(); closePopupWindow('${service.id}')"
+                    class="text-white/80 hover:text-white p-0.5 rounded-full hover:bg-white/20 transition-all cursor-pointer"
+                    title="Close window">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between overflow-y-auto text-left">
             <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-pink-100 dark:border-[#38262f]">
-              <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] dark:text-[#f472b6] border border-[#fbd3de] dark:border-[#422d36] flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#d8426f] animate-pulse"></span>
-                Full Specifications
-              </span>
-              <div class="flex items-center gap-1.5">
-                <span class="text-sm font-bold text-[#d8426f] dark:text-[#f472b6]">
-                  ₹${service.price.toLocaleString('en-IN')}
-                </span>
-                <button type="button"
-                        onclick="event.stopPropagation(); closeMiniSpecPopup('${service.id}')"
-                        class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 rounded-full hover:bg-gray-100 dark:hover:bg-[#2c1c23] cursor-pointer"
-                        title="Close Specs" aria-label="Close Specs">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
+              <div>
+                <h4 class="font-serif font-bold text-gray-900 dark:text-white text-base leading-tight">${service.title}</h4>
+                <span class="text-xs text-gray-500">${service.category} • ${service.duration}</span>
               </div>
+              <span class="text-sm font-bold text-[#d8426f] dark:text-[#f472b6]">₹${service.price.toLocaleString('en-IN')}</span>
             </div>
-            <h4 class="font-serif font-bold text-gray-900 dark:text-white text-base leading-snug mb-1">
-              ${service.title}
-            </h4>
-            <div class="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-2">
-              <svg class="w-3.5 h-3.5 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span class="font-medium text-gray-700 dark:text-gray-300">${service.duration}</span>
-              <span class="text-gray-300 dark:text-gray-600">•</span>
-              <span>${service.category}</span>
-            </div>
-            <p class="text-xs text-gray-600 dark:text-gray-300 mb-2 leading-relaxed line-clamp-2">
-              ${service.description}
-            </p>
-            <div class="text-[11px] font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wide mb-1.5 flex items-center gap-1">
-              <span>What's Included (${service.includes.length}):</span>
-            </div>
-            <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 max-h-36 overflow-y-auto pr-1">
+            <p class="text-xs text-gray-600 dark:text-gray-300 mb-2 leading-relaxed">${service.description}</p>
+            <div class="text-[11px] font-bold text-[#d8426f] uppercase tracking-wider mb-1.5">Full Specifications:</div>
+            <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-200 mb-3">
               ${service.includes.map(inc => `
                 <li class="flex items-start gap-1.5">
-                  <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5 shadow-xs">✓</span>
-                  <span class="text-[11px] leading-tight text-gray-700 dark:text-gray-200">${inc}</span>
+                  <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5">✓</span>
+                  <span class="text-[11px] leading-tight">${inc}</span>
                 </li>
               `).join('')}
             </ul>
-          </div>
-          <div class="flex items-center gap-2 pt-2.5 border-t border-pink-100 dark:border-[#38262f] mt-2">
-            <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
-                    class="flex-1 py-2 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
-              <span>Book Slot</span>
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-            <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
-                    class="py-2 px-3 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-              </svg>
-              <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
-            </button>
+            <div class="flex items-center gap-2 pt-2 border-t border-gray-100 dark:border-[#38262f]">
+              <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
+                      class="flex-1 py-2 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>Book Slot</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+              <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
+                      class="py-2 px-3 rounded-xl ${inCart ? 'bg-[#25D366] text-white' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
       `;
     }
 
-    // Default Grid Card Layout (Full Length Card with Zoom Option & Hover Mini Popup with Full Specifications)
+    // Default Grid Card Layout (Full Length Card with Zoom Option & Hover Small Popup Window with Full Specifications)
     return `
     <div id="service-card-${service.id}"
          class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-3xl overflow-hidden p-4 sm:p-5 text-left flex flex-col justify-between cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300 w-full relative"
@@ -779,9 +769,9 @@ function renderServicesGrid() {
           <div class="flex items-center justify-between text-[11px] mb-1.5">
             <span class="text-[#d8426f] dark:text-[#f472b6] font-semibold uppercase tracking-wider">${service.category}</span>
             <button type="button"
-                    onclick="event.stopPropagation(); openMiniSpecPopup('${service.id}')"
+                    onclick="event.stopPropagation(); openPopupWindow('${service.id}')"
                     class="text-[10px] text-[#d8426f] dark:text-[#f472b6] flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer">
-              <span>Hover / Tap for Specs</span>
+              <span>Hover / Tap for Window</span>
               <svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </button>
           </div>
@@ -819,73 +809,85 @@ function renderServicesGrid() {
         </button>
       </div>
 
-      <!-- Mini Popup with Full Specifications (Opens on Hover or Tap) -->
-      <div class="mini-spec-popup absolute inset-2.5 sm:inset-3 z-30 bg-white/98 dark:bg-[#1a1216]/98 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-2 border-[#fcd5df] dark:border-[#4d2d3c] flex flex-col justify-between opacity-0 translate-y-3 scale-[0.97] pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-300 ease-out"
+      <!-- Small Popup Window (Opens on Hover or Tap) -->
+      <div id="service-popup-${service.id}"
+           class="service-popup-window rounded-3xl overflow-hidden flex flex-col justify-between"
            onclick="event.stopPropagation()">
-        <div>
-          <!-- Top Row: Tag, Price & Mobile Close -->
-          <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-pink-100 dark:border-[#38262f]">
-            <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] dark:text-[#f472b6] border border-[#fbd3de] dark:border-[#422d36] flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#d8426f] animate-pulse"></span>
-              Full Specifications
-            </span>
-            <div class="flex items-center gap-1.5">
-              <span class="text-sm font-bold text-[#d8426f] dark:text-[#f472b6]">
-                ₹${service.price.toLocaleString('en-IN')}
-              </span>
-              <button type="button"
-                      onclick="event.stopPropagation(); closeMiniSpecPopup('${service.id}')"
-                      class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 rounded-full hover:bg-gray-100 dark:hover:bg-[#2c1c23] cursor-pointer"
-                      title="Close Specs" aria-label="Close Specs">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-              </button>
+        
+        <!-- Window Title Bar with Window Controls -->
+        <div class="bg-gradient-to-r from-[#b52654] via-[#c22d5c] to-[#d8426f] text-white px-4 py-2.5 flex items-center justify-between flex-shrink-0 shadow-sm select-none">
+          <div class="flex items-center gap-2">
+            <!-- Window Control Dots -->
+            <div class="flex items-center gap-1.5 mr-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56] inline-block shadow-xs"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] inline-block shadow-xs"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f] inline-block shadow-xs"></span>
             </div>
+            <span class="font-serif font-bold text-xs tracking-wide text-white">Kittu Beauty Parlour</span>
           </div>
-
-          <!-- Service Title & Duration -->
-          <h4 class="font-serif font-bold text-gray-900 dark:text-white text-base leading-snug mb-1">
-            ${service.title}
-          </h4>
-          <div class="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-2.5">
-            <svg class="w-3.5 h-3.5 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span class="font-medium text-gray-700 dark:text-gray-300">${service.duration}</span>
-            <span class="text-gray-300 dark:text-gray-600">•</span>
-            <span>${service.category}</span>
-          </div>
-
-          <!-- Description -->
-          <p class="text-xs text-gray-600 dark:text-gray-300 mb-2.5 leading-relaxed line-clamp-2">
-            ${service.description}
-          </p>
-
-          <!-- Specifications List -->
-          <div class="text-[11px] font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wide mb-1.5 flex items-center gap-1">
-            <span>What's Included (${service.includes.length}):</span>
-          </div>
-          <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 max-h-40 overflow-y-auto pr-1">
-            ${service.includes.map(inc => `
-              <li class="flex items-start gap-1.5">
-                <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5 shadow-xs">✓</span>
-                <span class="text-[11px] leading-tight text-gray-700 dark:text-gray-200">${inc}</span>
-              </li>
-            `).join('')}
-          </ul>
+          <button type="button"
+                  onclick="event.stopPropagation(); closePopupWindow('${service.id}')"
+                  class="text-white/80 hover:text-white p-1 rounded-full hover:bg-white/20 transition-all cursor-pointer active:scale-90"
+                  title="Close popup window" aria-label="Close popup window">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
         </div>
 
-        <!-- Mini Popup Bottom Buttons -->
-        <div class="flex items-center gap-2 pt-2.5 border-t border-pink-100 dark:border-[#38262f] mt-2">
-          <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
-                  class="flex-1 py-2 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
-            <span>Book Slot</span>
-            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </button>
-          <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
-                  class="py-2 px-3 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-            </svg>
-            <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
-          </button>
+        <!-- Window Body Container -->
+        <div class="p-4 flex-1 flex flex-col justify-between overflow-y-auto text-left">
+          
+          <!-- Image Banner & Badges -->
+          <div class="relative w-full h-36 rounded-2xl overflow-hidden mb-3 bg-[#fdf2f4] flex-shrink-0 shadow-inner">
+            <img src="${service.image}" alt="${service.title}" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">${service.category}</span>
+            <span class="absolute bottom-2 left-2 text-white text-xs font-medium flex items-center gap-1">
+              <svg class="w-3.5 h-3.5 text-pink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              ${service.duration}
+            </span>
+            <span class="absolute bottom-2 right-2 bg-[#d8426f] text-white text-xs font-bold px-2.5 py-0.5 rounded-lg shadow-md">
+              ₹${service.price.toLocaleString('en-IN')}
+            </span>
+          </div>
+
+          <!-- Service Header & Description -->
+          <div class="mb-2">
+            <h4 class="font-serif font-bold text-gray-900 dark:text-white text-lg leading-tight mb-1">
+              ${service.title}
+            </h4>
+            <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-2">
+              ${service.description}
+            </p>
+          </div>
+
+          <!-- Full Specifications Checklist -->
+          <div class="mb-2 flex-1">
+            <div class="text-[11px] font-bold text-[#d8426f] dark:text-[#f472b6] uppercase tracking-wider mb-1.5 flex items-center gap-1">
+              <span>Full Specifications (${service.includes.length}):</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-200">
+              ${service.includes.map(inc => `
+                <li class="flex items-start gap-1.5">
+                  <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5 shadow-xs">✓</span>
+                  <span class="text-[11px] leading-tight">${inc}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="flex items-center gap-2 pt-2.5 border-t border-gray-100 dark:border-[#38262f] mt-auto">
+            <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
+                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+              <span>Book Slot</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+            <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
+                    class="py-2.5 px-3.5 rounded-xl ${inCart ? 'bg-[#25D366] text-white' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+              <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -943,24 +945,28 @@ function selectModalTimeSlot(time) {
   }
 }
 
-// Open/Toggle Mini Specifications Popup on Service Card
-function openMiniSpecPopup(serviceId) {
+// Open/Toggle Small Popup Window on Service Card
+function openPopupWindow(serviceId) {
   const card = document.getElementById(`service-card-${serviceId}`);
   if (card) {
-    document.querySelectorAll(".service-card.mini-popup-active").forEach(c => {
-      if (c !== card) c.classList.remove("mini-popup-active");
+    document.querySelectorAll(".service-card.window-open").forEach(c => {
+      if (c !== card) c.classList.remove("window-open");
     });
-    card.classList.toggle("mini-popup-active");
+    card.classList.toggle("window-open");
   }
 }
 
-// Close Mini Specifications Popup on Service Card
-function closeMiniSpecPopup(serviceId) {
+// Close Small Popup Window on Service Card
+function closePopupWindow(serviceId) {
   const card = document.getElementById(`service-card-${serviceId}`);
   if (card) {
-    card.classList.remove("mini-popup-active");
+    card.classList.remove("window-open");
   }
 }
+
+// Aliases for compatibility
+const openMiniSpecPopup = openPopupWindow;
+const closeMiniSpecPopup = closePopupWindow;
 
 // Open Service Image in Zoom Popup Modal
 function openServiceImagePopup(serviceId) {
