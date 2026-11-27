@@ -623,7 +623,7 @@ function renderServicesGrid() {
     if (isList) {
       return `
       <div id="service-card-${service.id}"
-           class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-2xl overflow-hidden p-4 sm:p-5 text-left flex flex-col sm:flex-row items-center gap-4 sm:gap-6 cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300"
+           class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-2xl overflow-hidden p-4 sm:p-5 text-left flex flex-col sm:flex-row items-center gap-4 sm:gap-6 cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300 relative"
            onclick="openServiceDetailsModal('${service.id}')">
         <div class="relative w-full sm:w-48 h-44 rounded-xl overflow-hidden bg-[#fdf2f4] flex-shrink-0">
           <img src="${service.image}" alt="${service.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
@@ -646,7 +646,7 @@ function renderServicesGrid() {
           <div class="flex items-center gap-2 mb-1">
             <span class="text-xs text-[#d8426f] dark:text-[#f472b6] font-semibold">${service.category}</span>
             <span class="text-xs text-gray-400">• ${service.duration}</span>
-            <span class="text-[10px] text-gray-400 ml-auto flex items-center gap-1 font-medium"><span>Tap for full specs</span><svg class="w-3 h-3 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></span>
+            <button type="button" onclick="event.stopPropagation(); openMiniSpecPopup('${service.id}')" class="text-[10px] text-[#d8426f] dark:text-[#f472b6] ml-auto flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer"><span>Hover / Tap for Specs</span><svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
           </div>
           <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg mb-1 group-hover:text-[#d8426f] transition-colors">${service.title}</h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2 leading-relaxed">${service.description}</p>
@@ -668,14 +668,75 @@ function renderServicesGrid() {
             <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
           </button>
         </div>
+
+        <!-- Mini Popup with Full Specifications (Opens on Hover or Tap) -->
+        <div class="mini-spec-popup absolute inset-2 sm:inset-3 z-30 bg-white/98 dark:bg-[#1a1216]/98 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-2 border-[#fcd5df] dark:border-[#4d2d3c] flex flex-col justify-between opacity-0 translate-y-3 scale-[0.98] pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-300 ease-out"
+             onclick="event.stopPropagation()">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-pink-100 dark:border-[#38262f]">
+              <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] dark:text-[#f472b6] border border-[#fbd3de] dark:border-[#422d36] flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#d8426f] animate-pulse"></span>
+                Full Specifications
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm font-bold text-[#d8426f] dark:text-[#f472b6]">
+                  ₹${service.price.toLocaleString('en-IN')}
+                </span>
+                <button type="button"
+                        onclick="event.stopPropagation(); closeMiniSpecPopup('${service.id}')"
+                        class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 rounded-full hover:bg-gray-100 dark:hover:bg-[#2c1c23] cursor-pointer"
+                        title="Close Specs" aria-label="Close Specs">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+            </div>
+            <h4 class="font-serif font-bold text-gray-900 dark:text-white text-base leading-snug mb-1">
+              ${service.title}
+            </h4>
+            <div class="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-2">
+              <svg class="w-3.5 h-3.5 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span class="font-medium text-gray-700 dark:text-gray-300">${service.duration}</span>
+              <span class="text-gray-300 dark:text-gray-600">•</span>
+              <span>${service.category}</span>
+            </div>
+            <p class="text-xs text-gray-600 dark:text-gray-300 mb-2 leading-relaxed line-clamp-2">
+              ${service.description}
+            </p>
+            <div class="text-[11px] font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wide mb-1.5 flex items-center gap-1">
+              <span>What's Included (${service.includes.length}):</span>
+            </div>
+            <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 max-h-36 overflow-y-auto pr-1">
+              ${service.includes.map(inc => `
+                <li class="flex items-start gap-1.5">
+                  <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5 shadow-xs">✓</span>
+                  <span class="text-[11px] leading-tight text-gray-700 dark:text-gray-200">${inc}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="flex items-center gap-2 pt-2.5 border-t border-pink-100 dark:border-[#38262f] mt-2">
+            <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
+                    class="flex-1 py-2 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+              <span>Book Slot</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+            <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
+                    class="py-2 px-3 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
+            </button>
+          </div>
+        </div>
       </div>
       `;
     }
 
-    // Default Grid Card Layout (Full Length Card with Zoom Option on Right Side)
+    // Default Grid Card Layout (Full Length Card with Zoom Option & Hover Mini Popup with Full Specifications)
     return `
     <div id="service-card-${service.id}"
-         class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-3xl overflow-hidden p-4 sm:p-5 text-left flex flex-col justify-between cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300 w-full"
+         class="service-card group bg-white dark:bg-[#1a1216] hover:bg-[#fff9fa] dark:hover:bg-[#22161d] rounded-3xl overflow-hidden p-4 sm:p-5 text-left flex flex-col justify-between cursor-pointer border border-[#fae2e8] dark:border-[#38262f] shadow-sm hover:shadow-xl transition-all duration-300 w-full relative"
          onclick="openServiceDetailsModal('${service.id}')">
       
       <!-- Full-Length Service Photo Container with Zoom Option on Right Side -->
@@ -717,10 +778,12 @@ function renderServicesGrid() {
         <div>
           <div class="flex items-center justify-between text-[11px] mb-1.5">
             <span class="text-[#d8426f] dark:text-[#f472b6] font-semibold uppercase tracking-wider">${service.category}</span>
-            <span class="text-[10px] text-gray-400 dark:text-gray-400 flex items-center gap-1 font-medium">
-              <span>Tap for full specs</span>
-              <svg class="w-3 h-3 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </span>
+            <button type="button"
+                    onclick="event.stopPropagation(); openMiniSpecPopup('${service.id}')"
+                    class="text-[10px] text-[#d8426f] dark:text-[#f472b6] flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer">
+              <span>Hover / Tap for Specs</span>
+              <svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </button>
           </div>
 
           <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg sm:text-xl mb-1.5 group-hover:text-[#d8426f] transition-colors leading-snug">
@@ -741,19 +804,89 @@ function renderServicesGrid() {
       <!-- Card Action Buttons (Book Slot & Add to Cart) - Spacious Side-by-Side on full mobile card -->
       <div class="flex items-center gap-2 mt-auto pt-2.5 border-t border-gray-100 dark:border-[#38262f]">
         <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
-                class="flex-1 py-2.5 px-3 rounded-xl bg-[#fdf2f4] dark:bg-[#251a20] hover:bg-[#d8426f] text-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36] font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 group-hover:shadow-md">
+                class="flex-1 py-2.5 px-3 rounded-xl bg-[#fdf2f4] dark:bg-[#251a20] hover:bg-[#d8426f] text-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36] font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 group-hover:shadow-md cursor-pointer">
           <span>Book Slot</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
 
         <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
-                class="py-2.5 px-3.5 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap"
+                class="py-2.5 px-3.5 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                 title="${inCart ? 'Remove from Cart' : 'Add to Cart'}">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
           <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
         </button>
+      </div>
+
+      <!-- Mini Popup with Full Specifications (Opens on Hover or Tap) -->
+      <div class="mini-spec-popup absolute inset-2.5 sm:inset-3 z-30 bg-white/98 dark:bg-[#1a1216]/98 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-2 border-[#fcd5df] dark:border-[#4d2d3c] flex flex-col justify-between opacity-0 translate-y-3 scale-[0.97] pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-hover:pointer-events-auto transition-all duration-300 ease-out"
+           onclick="event.stopPropagation()">
+        <div>
+          <!-- Top Row: Tag, Price & Mobile Close -->
+          <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-pink-100 dark:border-[#38262f]">
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] dark:text-[#f472b6] border border-[#fbd3de] dark:border-[#422d36] flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#d8426f] animate-pulse"></span>
+              Full Specifications
+            </span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-bold text-[#d8426f] dark:text-[#f472b6]">
+                ₹${service.price.toLocaleString('en-IN')}
+              </span>
+              <button type="button"
+                      onclick="event.stopPropagation(); closeMiniSpecPopup('${service.id}')"
+                      class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 rounded-full hover:bg-gray-100 dark:hover:bg-[#2c1c23] cursor-pointer"
+                      title="Close Specs" aria-label="Close Specs">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Service Title & Duration -->
+          <h4 class="font-serif font-bold text-gray-900 dark:text-white text-base leading-snug mb-1">
+            ${service.title}
+          </h4>
+          <div class="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1.5 mb-2.5">
+            <svg class="w-3.5 h-3.5 text-[#d8426f]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="font-medium text-gray-700 dark:text-gray-300">${service.duration}</span>
+            <span class="text-gray-300 dark:text-gray-600">•</span>
+            <span>${service.category}</span>
+          </div>
+
+          <!-- Description -->
+          <p class="text-xs text-gray-600 dark:text-gray-300 mb-2.5 leading-relaxed line-clamp-2">
+            ${service.description}
+          </p>
+
+          <!-- Specifications List -->
+          <div class="text-[11px] font-bold text-gray-800 dark:text-gray-200 uppercase tracking-wide mb-1.5 flex items-center gap-1">
+            <span>What's Included (${service.includes.length}):</span>
+          </div>
+          <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-300 max-h-40 overflow-y-auto pr-1">
+            ${service.includes.map(inc => `
+              <li class="flex items-start gap-1.5">
+                <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5 shadow-xs">✓</span>
+                <span class="text-[11px] leading-tight text-gray-700 dark:text-gray-200">${inc}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <!-- Mini Popup Bottom Buttons -->
+        <div class="flex items-center gap-2 pt-2.5 border-t border-pink-100 dark:border-[#38262f] mt-2">
+          <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
+                  class="flex-1 py-2 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+            <span>Book Slot</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+          <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
+                  class="py-2 px-3 rounded-xl ${inCart ? 'bg-[#d8426f] text-white border-[#d8426f]' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
+          </button>
+        </div>
       </div>
     </div>
   `}).join("");
@@ -807,6 +940,25 @@ function selectModalTimeSlot(time) {
   if (slotDisplay) {
     const found = ALL_TIME_SLOTS.find(s => s.time === time);
     slotDisplay.textContent = found ? found.display : time;
+  }
+}
+
+// Open/Toggle Mini Specifications Popup on Service Card
+function openMiniSpecPopup(serviceId) {
+  const card = document.getElementById(`service-card-${serviceId}`);
+  if (card) {
+    document.querySelectorAll(".service-card.mini-popup-active").forEach(c => {
+      if (c !== card) c.classList.remove("mini-popup-active");
+    });
+    card.classList.toggle("mini-popup-active");
+  }
+}
+
+// Close Mini Specifications Popup on Service Card
+function closeMiniSpecPopup(serviceId) {
+  const card = document.getElementById(`service-card-${serviceId}`);
+  if (card) {
+    card.classList.remove("mini-popup-active");
   }
 }
 
@@ -918,17 +1070,15 @@ function initiateBookingWithService(serviceId = "") {
   if (modalSelect) {
     if (serviceId) {
       modalSelect.value = serviceId;
-    } else if ((!modalSelect.value || modalSelect.selectedIndex <= 0) && SERVICES_DATA.length > 0) {
-      modalSelect.value = SERVICES_DATA[0].id;
+    } else {
+      modalSelect.value = "";
     }
   }
 
-  // Set default tomorrow date if empty
+  // Keep clean placeholder mm/dd/yyyy if empty
   const modalDate = document.getElementById("modalDate");
   if (modalDate && !modalDate.value) {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    modalDate.value = tomorrow.toISOString().split("T")[0];
+    modalDate.value = "";
   }
 
   renderTimeSlotChips("modalTimeSlots", appState.selectedModalTimeSlot, "selectModalTimeSlot");
@@ -1665,20 +1815,15 @@ function handleNewsletterSubmit(e) {
 // Set Minimum Date picker to Today
 function initDatePickers() {
   const today = new Date().toISOString().split("T")[0];
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const tomorrowStr = tomorrow.toISOString().split("T")[0];
 
   const quickDate = document.getElementById("quickDate");
   const modalDate = document.getElementById("modalDate");
 
   if (quickDate) {
     quickDate.min = today;
-    quickDate.value = tomorrowStr;
   }
   if (modalDate) {
     modalDate.min = today;
-    modalDate.value = tomorrowStr;
   }
 }
 
