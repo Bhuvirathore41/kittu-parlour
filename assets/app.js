@@ -646,7 +646,6 @@ function renderServicesGrid() {
           <div class="flex items-center gap-2 mb-1">
             <span class="text-xs text-[#d8426f] dark:text-[#f472b6] font-semibold">${service.category}</span>
             <span class="text-xs text-gray-400">• ${service.duration}</span>
-            <button type="button" onclick="event.stopPropagation(); openPopupWindow('${service.id}')" class="text-[10px] text-[#d8426f] dark:text-[#f472b6] ml-auto flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer"><span>Hover for Popover</span><svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
           </div>
           <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg mb-1 group-hover:text-[#d8426f] transition-colors">${service.title}</h3>
           <p class="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-2 leading-relaxed">${service.description}</p>
@@ -667,55 +666,6 @@ function renderServicesGrid() {
             </svg>
             <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
           </button>
-        </div>
-
-        <!-- Popover Card for List View (Opens on Hover or Tap) -->
-        <div id="service-popover-list-${service.id}"
-             class="service-popover-card rounded-2xl overflow-hidden flex flex-col justify-between"
-             onclick="event.stopPropagation()">
-          <div class="px-3.5 py-2 flex items-center justify-between flex-shrink-0 border-b border-pink-100 dark:border-[#38262f] bg-gradient-to-r from-[#fff5f8] to-white dark:from-[#25181e] dark:to-[#1a1216]">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#d8426f] animate-pulse"></span>
-              <span class="font-sans font-bold text-[11px] uppercase tracking-wider text-[#d8426f]">Quick Specifications</span>
-            </div>
-            <button type="button"
-                    onclick="event.stopPropagation(); closePopupWindow('${service.id}')"
-                    class="text-gray-400 hover:text-[#d8426f] p-0.5 rounded-full hover:bg-pink-50 dark:hover:bg-pink-950/40 transition-all cursor-pointer"
-                    title="Close popover">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between overflow-y-auto text-left">
-            <div class="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-pink-100 dark:border-[#38262f]">
-              <div>
-                <h4 class="font-serif font-bold text-gray-900 dark:text-white text-base leading-tight">${service.title}</h4>
-                <span class="text-xs text-gray-500">${service.category} • ${service.duration}</span>
-              </div>
-              <span class="text-sm font-bold text-[#d8426f] dark:text-[#f472b6]">₹${service.price.toLocaleString('en-IN')}</span>
-            </div>
-            <p class="text-xs text-gray-600 dark:text-gray-300 mb-2 leading-relaxed">${service.description}</p>
-            <div class="text-[11px] font-bold text-[#d8426f] uppercase tracking-wider mb-1.5">Full Specifications:</div>
-            <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-200 mb-3">
-              ${service.includes.map(inc => `
-                <li class="flex items-start gap-1.5">
-                  <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5">✓</span>
-                  <span class="text-[11px] leading-tight">${inc}</span>
-                </li>
-              `).join('')}
-            </ul>
-            <div class="flex items-center gap-2 pt-2 border-t border-gray-100 dark:border-[#38262f]">
-              <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
-                      class="flex-1 py-2 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-                <span>Book Slot</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </button>
-              <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
-                      class="py-2 px-3 rounded-xl ${inCart ? 'bg-[#25D366] text-white' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 cursor-pointer">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
-                <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
-              </button>
-            </div>
-          </div>
         </div>
       </div>
       `;
@@ -766,12 +716,6 @@ function renderServicesGrid() {
         <div>
           <div class="flex items-center justify-between text-[11px] mb-1.5">
             <span class="text-[#d8426f] dark:text-[#f472b6] font-semibold uppercase tracking-wider">${service.category}</span>
-            <button type="button"
-                    onclick="event.stopPropagation(); openPopupWindow('${service.id}')"
-                    class="text-[10px] text-[#d8426f] dark:text-[#f472b6] flex items-center gap-1 font-semibold bg-[#fdf2f4] dark:bg-[#251a20] px-2 py-0.5 rounded-full border border-[#fae2e8] dark:border-[#38262f] hover:bg-[#d8426f] hover:text-white transition-all cursor-pointer">
-              <span>Hover for Popover</span>
-              <svg class="w-3 h-3 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </button>
           </div>
 
           <h3 class="font-serif font-bold text-gray-900 dark:text-white text-lg sm:text-xl mb-1.5 group-hover:text-[#d8426f] transition-colors leading-snug">
@@ -805,83 +749,6 @@ function renderServicesGrid() {
           </svg>
           <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
         </button>
-      </div>
-
-      <!-- Popover Card (Opens on Hover or Tap) -->
-      <div id="service-popover-${service.id}"
-           class="service-popover-card rounded-3xl overflow-hidden flex flex-col justify-between"
-           onclick="event.stopPropagation()">
-        
-        <!-- Popover Header -->
-        <div class="px-4 py-2.5 flex items-center justify-between flex-shrink-0 border-b border-pink-100 dark:border-[#38262f] bg-gradient-to-r from-[#fff5f8] to-white dark:from-[#25181e] dark:to-[#1a1216]">
-          <div class="flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#d8426f] animate-pulse"></span>
-            <span class="font-sans font-bold text-[11px] uppercase tracking-wider text-[#d8426f]">Quick Specifications</span>
-          </div>
-          <button type="button"
-                  onclick="event.stopPropagation(); closePopupWindow('${service.id}')"
-                  class="text-gray-400 hover:text-[#d8426f] p-1 rounded-full hover:bg-pink-50 dark:hover:bg-pink-950/40 transition-all cursor-pointer active:scale-90"
-                  title="Close popover" aria-label="Close popover">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-
-        <!-- Window Body Container -->
-        <div class="p-4 flex-1 flex flex-col justify-between overflow-y-auto text-left">
-          
-          <!-- Image Banner & Badges -->
-          <div class="relative w-full h-36 rounded-2xl overflow-hidden mb-3 bg-[#fdf2f4] flex-shrink-0 shadow-inner">
-            <img src="${service.image}" alt="${service.title}" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-            <span class="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">${service.category}</span>
-            <span class="absolute bottom-2 left-2 text-white text-xs font-medium flex items-center gap-1">
-              <svg class="w-3.5 h-3.5 text-pink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              ${service.duration}
-            </span>
-            <span class="absolute bottom-2 right-2 bg-[#d8426f] text-white text-xs font-bold px-2.5 py-0.5 rounded-lg shadow-md">
-              ₹${service.price.toLocaleString('en-IN')}
-            </span>
-          </div>
-
-          <!-- Service Header & Description -->
-          <div class="mb-2">
-            <h4 class="font-serif font-bold text-gray-900 dark:text-white text-lg leading-tight mb-1">
-              ${service.title}
-            </h4>
-            <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed line-clamp-2">
-              ${service.description}
-            </p>
-          </div>
-
-          <!-- Full Specifications Checklist -->
-          <div class="mb-2 flex-1">
-            <div class="text-[11px] font-bold text-[#d8426f] dark:text-[#f472b6] uppercase tracking-wider mb-1.5 flex items-center gap-1">
-              <span>Full Specifications (${service.includes.length}):</span>
-            </div>
-            <ul class="space-y-1.5 text-xs text-gray-700 dark:text-gray-200">
-              ${service.includes.map(inc => `
-                <li class="flex items-start gap-1.5">
-                  <span class="w-4 h-4 rounded-full bg-[#fdf2f4] dark:bg-[#2c1c23] text-[#d8426f] flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5 shadow-xs">✓</span>
-                  <span class="text-[11px] leading-tight">${inc}</span>
-                </li>
-              `).join('')}
-            </ul>
-          </div>
-
-          <!-- Bottom Action Buttons -->
-          <div class="flex items-center gap-2 pt-2.5 border-t border-gray-100 dark:border-[#38262f] mt-auto">
-            <button onclick="event.stopPropagation(); initiateBookingWithService('${service.id}')"
-                    class="flex-1 py-2.5 px-3 rounded-xl bg-[#d8426f] hover:bg-[#c4335f] text-white font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
-              <span>Book Slot</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-            <button onclick="event.stopPropagation(); toggleCartItem('${service.id}')"
-                    class="py-2.5 px-3.5 rounded-xl ${inCart ? 'bg-[#25D366] text-white' : 'bg-[#fff0f4] dark:bg-[#281c22] text-[#d8426f] dark:text-[#f472b6] hover:bg-[#d8426f] hover:text-white border border-[#f3b3c4] dark:border-[#422d36]'} font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1 active:scale-95 cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
-              <span>${inCart ? 'In Cart ✓' : '+ Cart'}</span>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   `}).join("");
